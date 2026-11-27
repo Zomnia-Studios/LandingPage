@@ -884,6 +884,64 @@
     background:rgba(185,154,99,0.12);
     color:var(--gold);
   }
+
+  .en-continue-wrap{
+    padding-top:6px;
+    border-top:1px solid var(--hairline-soft);
+  }
+  .en-continue-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  @media (max-width:560px){
+    .en-continue-grid{ grid-template-columns:1fr; }
+  }
+  .en-continue-card{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-align:left;
+    background:#0a0a0a;
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:var(--radius);
+    padding:12px 14px;
+    color:var(--ink-dim);
+    font-family:'Inter', sans-serif;
+    font-size:13px;
+    line-height:1.4;
+    font-weight:500;
+    cursor:pointer;
+    transition:border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  }
+  .en-continue-card:hover{
+    border-color:rgba(185,154,99,0.5);
+    color:var(--ink);
+  }
+  .en-continue-card.active{
+    border-color:var(--gold);
+    background:rgba(185,154,99,0.12);
+    color:var(--ink);
+  }
+  .en-continue-dot{
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,0.28);
+    flex-shrink:0;
+    position:relative;
+  }
+  .en-continue-card.active .en-continue-dot{
+    border-color:var(--gold);
+  }
+  .en-continue-card.active .en-continue-dot::after{
+    content:'';
+    position:absolute;
+    inset:3px;
+    border-radius:50%;
+    background:var(--gold);
+  }
+
   .en-form-error{
     display:none;
     font-size:13px;
@@ -1131,62 +1189,66 @@
         <p data-i18n="modal.desc">Selecciona un horario para evaluar tu carga de postproducción, línea visual y viabilidad de una prueba de calibración.</p>
       </div>
 
-      <div id="cal-container"></div>
+      <div id="cal-container" style="display:none;"></div>
 
-      <div id="en-form-container" style="display:none;">
+      <div id="en-form-container">
         <form class="en-form" id="enApplicationForm">
           <div class="en-grid-2">
             <div class="en-field">
-              <label for="enNameRole">Your Name &amp; Role *</label>
-              <input type="text" id="enNameRole" name="name_role" required placeholder="e.g., Alex Mercer — Lead Filmmaker">
+              <label for="enNameRole" id="lblAppName">Nombre *</label>
+              <input type="text" id="enNameRole" name="name" required placeholder="Ej. Alex Mercer">
             </div>
             <div class="en-field">
-              <label for="enStudioName">Studio Name *</label>
-              <input type="text" id="enStudioName" name="studio_name" required placeholder="e.g., Mercer Cinema House">
+              <label for="enStudioName" id="lblStudioName">Nombre del estudio o marca personal</label>
+              <input type="text" id="enStudioName" name="studio_name" placeholder="Ej. Mercer Cinema House">
             </div>
           </div>
 
           <div class="en-field">
-            <label for="enStudioUrl">Studio Website or Instagram URL *</label>
-            <input type="text" id="enStudioUrl" name="studio_url" required placeholder="https://... or @studiohandle">
+            <label for="enStudioUrl" id="lblStudioUrl">Sitio web o Instagram</label>
+            <input type="text" id="enStudioUrl" name="studio_url" placeholder="https://... o @tuusuario">
           </div>
 
           <div class="en-field">
-            <label>Preferred Communication Channel *</label>
-            <input type="hidden" id="enChannelInput" name="preferred_channel" value="Email" required>
-            <div class="en-pills" id="enChannelPills" role="group" aria-label="Preferred Communication Channel">
-              <button type="button" class="en-pill active" data-channel="Email" data-placeholder="name@studio.com" data-type="email">Email</button>
-              <button type="button" class="en-pill" data-channel="WhatsApp" data-placeholder="+1 (555) 000-0000" data-type="tel">WhatsApp</button>
-              <button type="button" class="en-pill" data-channel="iMessage / SMS" data-placeholder="+1 (555) 000-0000" data-type="tel">iMessage / SMS</button>
-              <button type="button" class="en-pill" data-channel="Instagram DM" data-placeholder="@studiohandle" data-type="text">Instagram DM</button>
+            <label id="lblChannel">Medio de comunicación preferido *</label>
+            <input type="hidden" id="enChannelInput" name="preferred_channel" value="WhatsApp" required>
+            <div class="en-pills" id="enChannelPills" role="group" aria-label="Medio de comunicación preferido"></div>
+          </div>
+
+          <div class="en-field">
+            <label for="enDirectContact" id="lblDirectContact">Dato de contacto *</label>
+            <input type="tel" id="enDirectContact" name="direct_contact" required placeholder="+1 (555) 000-0000">
+          </div>
+
+          <div class="en-field">
+            <label for="enInvestment" id="lblInvestment">Inversión mensual estimada en postproducción (USD) *</label>
+            <select id="enInvestment" name="monthly_investment" required></select>
+          </div>
+
+          <div class="en-field">
+            <label for="enWorkflowNotes" id="lblWorkflowNotes">Notas de flujo y estilo</label>
+            <textarea id="enWorkflowNotes" name="workflow_notes" rows="2" placeholder="Cuéntanos brevemente tu volumen actual, software de edición o estilo visual."></textarea>
+          </div>
+
+          <div class="en-field en-continue-wrap" id="esContinuationWrap">
+            <label id="lblContinuation">¿Cómo prefieres continuar? *</label>
+            <input type="hidden" id="esContinuationInput" name="continuation_preference" value="message">
+            <div class="en-continue-grid" id="esContinuationOptions" role="group" aria-label="Preferencia de continuación">
+              <button type="button" class="en-continue-card active" data-continue="message">
+                <span class="en-continue-dot" aria-hidden="true"></span>
+                <span>Avanzar por mensaje (respuesta en menos de 24 h)</span>
+              </button>
+              <button type="button" class="en-continue-card" data-continue="call">
+                <span class="en-continue-dot" aria-hidden="true"></span>
+                <span>Agendar videollamada de 15 min</span>
+              </button>
             </div>
-          </div>
-
-          <div class="en-field">
-            <label for="enDirectContact">Direct Contact Detail *</label>
-            <input type="email" id="enDirectContact" name="direct_contact" required placeholder="name@studio.com">
-          </div>
-
-          <div class="en-field">
-            <label for="enInvestment">Estimated Monthly Post-Production Investment (USD) *</label>
-            <select id="enInvestment" name="monthly_investment" required>
-              <option value="" disabled selected>Select investment tier...</option>
-              <option value="Single Calibration Cut / Trial Project ($450 – $950 USD)">Single Calibration Cut / Trial Project ($450 – $950 USD)</option>
-              <option value="$1,000 – $2,500 USD / month (2–4 Weddings)">$1,000 – $2,500 USD / month (2–4 Weddings)</option>
-              <option value="$2,500 – $5,000 USD / month (High-Volume Studio)">$2,500 – $5,000 USD / month (High-Volume Studio)</option>
-              <option value="$5,000+ USD / month (Dedicated White-Label Retainer)">$5,000+ USD / month (Dedicated White-Label Retainer)</option>
-            </select>
-          </div>
-
-          <div class="en-field">
-            <label for="enWorkflowNotes">Workflow &amp; Style Notes (Optional)</label>
-            <textarea id="enWorkflowNotes" name="workflow_notes" rows="3" placeholder="Share your camera system, NLE, color references, or upcoming wedding dates..."></textarea>
           </div>
 
           <p class="en-form-error" id="enFormError"></p>
 
           <button type="submit" class="btn en-submit" id="enSubmitBtn">
-            <span id="enSubmitLabel">Submit Studio Application</span> <span class="btn-arrow">→</span>
+            <span id="enSubmitLabel">Enviar Solicitud</span> <span class="btn-arrow">→</span>
           </button>
         </form>
 
@@ -1196,8 +1258,8 @@
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
           </div>
-          <h4>Application Received.</h4>
-          <p>Thank you. Our production lead is reviewing your portfolio and will reach out via your selected channel within 24 business hours with next steps for your calibration cut.</p>
+          <h4 id="enSuccessTitle">Solicitud recibida.</h4>
+          <p id="enSuccessBody">Gracias. Nuestro director de producción está revisando tu solicitud y te responderá por tu medio elegido en menos de 24 horas hábiles.</p>
         </div>
       </div>
     </div>
@@ -1527,7 +1589,7 @@
       };
 
 Object.assign(TRANSLATIONS.es, {
-        "hero.cta": "Agendar Diagnóstico de Flujo",
+        "hero.cta": "Solicitar Diagnóstico de Flujo",
         "hero.note": "15 MIN · NDA INCLUIDO · CUPOS LIMITADOS",
         "hero.stat1.num": "5–7 DÍAS",
         "hero.stat1": "ENTREGA DE PRIMER CORTE",
@@ -1536,13 +1598,13 @@ Object.assign(TRANSLATIONS.es, {
         "pledge4.p": "Prueba sin riesgo: si nuestro primer corte de calibración no alcanza el estándar pactado por escrito, no se factura.",
         "lut1.name": "Hacienda & Destino",
         "cta.p": "Agenda un diagnóstico confidencial de tu flujo de entrega actual. Sin compromiso ni presión comercial — solo una evaluación directa entre socios potenciales.",
-        "cta.btn": "Agendar Diagnóstico de Flujo",
-        "modal.eyebrow": "EVALUACIÓN CONFIDENCIAL · 15 MIN",
+        "cta.btn": "Solicitar Diagnóstico de Flujo",
+        "modal.eyebrow": "EVALUACIÓN CONFIDENCIAL · NDA INCLUIDO",
         "modal.title": "Diagnóstico de Flujo y Estilo",
-        "modal.desc": "Selecciona un horario para evaluar tu carga de postproducción, línea visual y viabilidad de una prueba de calibración."
+        "modal.desc": "Comparte los datos de tu estudio. Revisamos cada solicitud en menos de 24 horas y avanzamos por el medio que prefieras."
       });
       Object.assign(TRANSLATIONS.en, {
-        "hero.cta": "Book a Workflow Diagnostic",
+        "hero.cta": "Request a Calibration Cut",
         "hero.note": "15 MIN · NDA INCLUDED · LIMITED ROSTER",
         "hero.stat1.num": "5–7 DAYS",
         "hero.stat1": "FIRST CUT DELIVERY",
@@ -1551,7 +1613,7 @@ Object.assign(TRANSLATIONS.es, {
         "pledge4.p": "Zero-risk trial: if our initial calibration cut misses the benchmark agreed in writing, you don't get billed.",
         "lut1.name": "Hacienda & Destination",
         "cta.p": "Schedule a confidential diagnostic of your current delivery workflow. No obligation or sales pressure—just a direct assessment between prospective partners.",
-        "cta.btn": "Book a Workflow Diagnostic",
+        "cta.btn": "Request a Calibration Cut",
         "modal.eyebrow": "CONFIDENTIAL STUDIO APPLICATION · NDA PROTECTED",
         "modal.title": "Request a Calibration Cut",
         "modal.desc": "Share your studio details below. We review applications within 24 hours and reply directly via your preferred written channel—zero sales calls required."
@@ -1723,25 +1785,14 @@ Object.assign(TRANSLATIONS.es, {
         calLoaderReady = true;
       }
 
-      function renderCalEmbed(lang){
-        const activeLanguage = lang === 'en' ? 'en' : 'es';
+      window.mountSpanishCalEmbed = function(){
         const calContainer = document.getElementById('cal-container');
         const enFormContainer = document.getElementById('en-form-container');
         const modalBox = document.querySelector('#calendlyModal .modal-box');
 
-        if(activeLanguage === 'en'){
-          if(calContainer){ calContainer.style.display = 'none'; }
-          if(enFormContainer){ enFormContainer.style.display = 'block'; }
-          if(modalBox){ modalBox.classList.add('is-en-form'); }
-          return;
-        }
-
         if(enFormContainer){ enFormContainer.style.display = 'none'; }
         if(calContainer){ calContainer.style.display = 'block'; }
         if(modalBox){ modalBox.classList.remove('is-en-form'); }
-
-        if(currentCalLang === 'es') return;
-        currentCalLang = 'es';
 
         ensureCalLoader();
         if(!calContainer) return;
@@ -1749,7 +1800,7 @@ Object.assign(TRANSLATIONS.es, {
         calContainer.innerHTML = '';
         const mountNode = document.createElement('div');
         mountNode.id = 'my-cal-inline';
-        mountNode.setAttribute('data-cal-key', 'es');
+        mountNode.setAttribute('data-cal-key', 'es-' + Date.now());
         calContainer.appendChild(mountNode);
 
         Cal.ns.es("inline", {
@@ -1772,6 +1823,12 @@ Object.assign(TRANSLATIONS.es, {
           hideEventTypeDetails: false,
           layout: "month_view"
         });
+      };
+
+      function renderCalEmbed(lang){
+        if(typeof window.syncModalFormLanguage === 'function'){
+          window.syncModalFormLanguage(lang);
+        }
       }
 
       const buttons = document.querySelectorAll('#langSwitch .lang-btn');
@@ -1847,6 +1904,9 @@ Object.assign(TRANSLATIONS.es, {
         modal.classList.remove('open');
         modal.setAttribute('aria-hidden','true');
         document.body.style.overflow = '';
+        if(typeof window.resetApplicationModal === 'function'){
+          window.resetApplicationModal();
+        }
         if(lastFocused){ lastFocused.focus(); }
       }
 
@@ -1999,41 +2059,258 @@ Object.assign(TRANSLATIONS.es, {
       });
     })();
 
-    // English Studio Application Form (Formspree + dynamic channel placeholder)
+    // Unified Studio Application Form (ES / EN + conditional Cal.com handoff in ES)
     (function(){
       const FORMSPREE_ENDPOINT = "https://formspree.io/f/REPLACE_WITH_YOUR_ID";
 
+      const FORM_COPY = {
+        es: {
+          modalEyebrow: "EVALUACIÓN CONFIDENCIAL · NDA INCLUIDO",
+          modalTitle: "Diagnóstico de Flujo y Estilo",
+          modalDesc: "Comparte los datos de tu estudio. Revisamos cada solicitud en menos de 24 horas y avanzamos por el medio que prefieras.",
+          lblName: "Nombre *",
+          phName: "Ej. Alex Mercer",
+          lblStudioName: "Nombre del estudio o marca personal",
+          phStudioName: "Ej. Mercer Cinema House",
+          lblStudioUrl: "Sitio web o Instagram",
+          phStudioUrl: "https://... o @tuusuario",
+          lblChannel: "Medio de comunicación preferido *",
+          lblDirectContact: "Dato de contacto *",
+          lblInvestment: "Inversión mensual estimada en postproducción (USD) *",
+          invPlaceholder: "Selecciona un rango...",
+          invOptions: [
+            "Prueba de Calibración única ($450 – $950 USD)",
+            "$1,000 – $2,500 USD / mes (2–4 bodas)",
+            "$2,500 – $5,000 USD / mes (Estudio de alto volumen)",
+            "$5,000+ USD / mes (Retainer White-Label dedicado)"
+          ],
+          lblNotes: "Notas de flujo y estilo",
+          phNotes: "Cuéntanos brevemente tu volumen actual, software de edición o estilo visual.",
+          channels: [
+            { label: "WhatsApp", placeholder: "+1 (555) 000-0000", type: "tel" },
+            { label: "Email", placeholder: "nombre@estudio.com", type: "email" },
+            { label: "iMessage / SMS", placeholder: "+1 (555) 000-0000", type: "tel" },
+            { label: "Instagram DM", placeholder: "@tuusuario", type: "text" }
+          ],
+          submitMessage: "Enviar Solicitud",
+          submitCall: "Continuar y Elegir Horario",
+          submitting: "Enviando solicitud...",
+          errorMsg: "No se pudo enviar en este momento. Por favor intenta nuevamente.",
+          successTitle: "Solicitud recibida.",
+          successBody: "Gracias. Nuestro director de producción está revisando tu solicitud y te responderá por tu medio elegido en menos de 24 horas hábiles.",
+          calHeaderEyebrow: "SOLICITUD ENVIADA · PASO 2 DE 2",
+          calHeaderTitle: "Datos recibidos. Selecciona tu horario:",
+          calHeaderDesc: "Elige el día y la hora que mejor se adapten a tu agenda para tu videollamada de 15 minutos."
+        },
+        en: {
+          modalEyebrow: "CONFIDENTIAL STUDIO APPLICATION · NDA PROTECTED",
+          modalTitle: "Request a Calibration Cut",
+          modalDesc: "Share your studio details below. We review applications within 24 hours and reply directly via your preferred written channel—zero sales calls required.",
+          lblName: "Your Name *",
+          phName: "e.g., Alex Mercer",
+          lblStudioName: "Studio or Personal Brand Name",
+          phStudioName: "e.g., Mercer Cinema House",
+          lblStudioUrl: "Website or Instagram URL",
+          phStudioUrl: "https://... or @studiohandle",
+          lblChannel: "Preferred Communication Channel *",
+          lblDirectContact: "Direct Contact Detail *",
+          lblInvestment: "Estimated Monthly Post-Production Investment (USD) *",
+          invPlaceholder: "Select investment tier...",
+          invOptions: [
+            "Single Calibration Cut / Trial Project ($450 – $950 USD)",
+            "$1,000 – $2,500 USD / month (2–4 Weddings)",
+            "$2,500 – $5,000 USD / month (High-Volume Studio)",
+            "$5,000+ USD / month (Dedicated White-Label Retainer)"
+          ],
+          lblNotes: "Workflow & Style Notes",
+          phNotes: "Tell us briefly about your current backlog, editing software (Premiere / DaVinci), or visual style.",
+          channels: [
+            { label: "Email", placeholder: "name@studio.com", type: "email" },
+            { label: "WhatsApp", placeholder: "+1 (555) 000-0000", type: "tel" },
+            { label: "iMessage / SMS", placeholder: "+1 (555) 000-0000", type: "tel" },
+            { label: "Instagram DM", placeholder: "@studiohandle", type: "text" }
+          ],
+          submitMessage: "Submit Studio Application",
+          submitCall: "Submit Studio Application",
+          submitting: "Submitting Application...",
+          errorMsg: "Unable to submit right now. Please try again in a moment.",
+          successTitle: "Application Received.",
+          successBody: "Thank you. Our production lead is reviewing your portfolio and will reach out via your selected channel within 24 business hours with next steps for your calibration cut."
+        }
+      };
+
+      const modalBox = document.querySelector('#calendlyModal .modal-box');
+      const modalEyebrow = document.querySelector('#calendlyModal .modal-eyebrow');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDesc = document.querySelector('#calendlyModal .modal-header p');
+      const calContainer = document.getElementById('cal-container');
+      const formContainer = document.getElementById('en-form-container');
       const form = document.getElementById('enApplicationForm');
       const successView = document.getElementById('enFormSuccess');
+      const successTitle = document.getElementById('enSuccessTitle');
+      const successBody = document.getElementById('enSuccessBody');
+
+      const nameInput = document.getElementById('enNameRole');
+      const studioNameInput = document.getElementById('enStudioName');
+      const studioUrlInput = document.getElementById('enStudioUrl');
       const channelInput = document.getElementById('enChannelInput');
+      const pillsWrap = document.getElementById('enChannelPills');
       const directContact = document.getElementById('enDirectContact');
-      const pills = document.querySelectorAll('#enChannelPills .en-pill');
+      const investmentSelect = document.getElementById('enInvestment');
+      const notesInput = document.getElementById('enWorkflowNotes');
+
+      const contWrap = document.getElementById('esContinuationWrap');
+      const contInput = document.getElementById('esContinuationInput');
+      const contCards = document.querySelectorAll('#esContinuationOptions .en-continue-card');
+
       const submitBtn = document.getElementById('enSubmitBtn');
       const submitLabel = document.getElementById('enSubmitLabel');
       const errorBox = document.getElementById('enFormError');
 
       if(!form) return;
 
-      pills.forEach(pill => {
-        pill.addEventListener('click', () => {
-          pills.forEach(p => p.classList.remove('active'));
-          pill.classList.add('active');
-          channelInput.value = pill.getAttribute('data-channel');
-          directContact.placeholder = pill.getAttribute('data-placeholder') || '';
-          directContact.type = pill.getAttribute('data-type') || 'text';
-          directContact.focus();
+      let activeLang = document.documentElement.lang === 'en' ? 'en' : 'es';
+
+      function updateSubmitButtonText(){
+        const copy = FORM_COPY[activeLang];
+        if(activeLang === 'es' && contInput.value === 'call'){
+          submitLabel.textContent = copy.submitCall;
+        } else {
+          submitLabel.textContent = copy.submitMessage;
+        }
+      }
+
+      function renderChannelPills(lang, selectedChannel){
+        const channels = FORM_COPY[lang].channels;
+        const target = channels.find(c => c.label === selectedChannel) ? selectedChannel : channels[0].label;
+
+        pillsWrap.innerHTML = channels.map(ch => {
+          const isActive = ch.label === target;
+          return `<button type="button" class="en-pill${isActive ? ' active' : ''}" data-channel="${ch.label}" data-placeholder="${ch.placeholder}" data-type="${ch.type}">${ch.label}</button>`;
+        }).join('');
+
+        const activeObj = channels.find(c => c.label === target) || channels[0];
+        channelInput.value = activeObj.label;
+        directContact.placeholder = activeObj.placeholder;
+        directContact.type = activeObj.type;
+
+        pillsWrap.querySelectorAll('.en-pill').forEach(pill => {
+          pill.addEventListener('click', () => {
+            pillsWrap.querySelectorAll('.en-pill').forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            channelInput.value = pill.getAttribute('data-channel');
+            directContact.placeholder = pill.getAttribute('data-placeholder') || '';
+            directContact.type = pill.getAttribute('data-type') || 'text';
+            directContact.focus();
+          });
+        });
+      }
+
+      function renderInvestmentOptions(lang){
+        const copy = FORM_COPY[lang];
+        const prevIndex = investmentSelect.selectedIndex;
+        investmentSelect.innerHTML = `<option value="" disabled selected>${copy.invPlaceholder}</option>` +
+          copy.invOptions.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+        if(prevIndex > 0 && prevIndex <= copy.invOptions.length){
+          investmentSelect.selectedIndex = prevIndex;
+        }
+      }
+
+      window.syncModalFormLanguage = function(lang){
+        activeLang = lang === 'en' ? 'en' : 'es';
+        const copy = FORM_COPY[activeLang];
+
+        document.getElementById('lblAppName').textContent = copy.lblName;
+        nameInput.placeholder = copy.phName;
+
+        document.getElementById('lblStudioName').textContent = copy.lblStudioName;
+        studioNameInput.placeholder = copy.phStudioName;
+
+        document.getElementById('lblStudioUrl').textContent = copy.lblStudioUrl;
+        studioUrlInput.placeholder = copy.phStudioUrl;
+
+        document.getElementById('lblChannel').textContent = copy.lblChannel;
+        document.getElementById('lblDirectContact').textContent = copy.lblDirectContact;
+        document.getElementById('lblInvestment').textContent = copy.lblInvestment;
+
+        document.getElementById('lblWorkflowNotes').textContent = copy.lblNotes;
+        notesInput.placeholder = copy.phNotes;
+
+        renderChannelPills(activeLang, null);
+        renderInvestmentOptions(activeLang);
+
+        if(activeLang === 'es'){
+          contWrap.style.display = 'flex';
+        } else {
+          contWrap.style.display = 'none';
+        }
+
+        successTitle.textContent = copy.successTitle;
+        successBody.textContent = copy.successBody;
+        updateSubmitButtonText();
+
+        // Asegura vista inicial en formulario al sincronizar idioma
+        if(calContainer){ calContainer.style.display = 'none'; }
+        if(formContainer){ formContainer.style.display = 'block'; }
+        if(modalBox){ modalBox.classList.add('is-en-form'); }
+      };
+
+      window.resetApplicationModal = function(){
+        const currentLang = document.documentElement.lang === 'en' ? 'en' : 'es';
+        const copy = FORM_COPY[currentLang];
+
+        form.reset();
+        form.style.display = 'flex';
+        successView.classList.remove('visible');
+        errorBox.textContent = '';
+        errorBox.classList.remove('visible');
+        submitBtn.disabled = false;
+
+        contInput.value = 'message';
+        contCards.forEach(card => {
+          card.classList.toggle('active', card.getAttribute('data-continue') === 'message');
+        });
+
+        if(calContainer){
+          calContainer.style.display = 'none';
+          calContainer.innerHTML = '';
+        }
+        if(formContainer){ formContainer.style.display = 'block'; }
+        if(modalBox){ modalBox.classList.add('is-en-form'); }
+
+        if(modalEyebrow){ modalEyebrow.textContent = copy.modalEyebrow; }
+        if(modalTitle){ modalTitle.textContent = copy.modalTitle; }
+        if(modalDesc){ modalDesc.textContent = copy.modalDesc; }
+
+        window.syncModalFormLanguage(currentLang);
+      };
+
+      contCards.forEach(card => {
+        card.addEventListener('click', () => {
+          contCards.forEach(c => c.classList.remove('active'));
+          card.classList.add('active');
+          contInput.value = card.getAttribute('data-continue');
+          updateSubmitButtonText();
         });
       });
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const copy = FORM_COPY[activeLang];
         errorBox.textContent = '';
         errorBox.classList.remove('visible');
 
         submitBtn.disabled = true;
-        submitLabel.textContent = 'Submitting Application...';
+        submitLabel.textContent = copy.submitting;
 
-        const payload = Object.fromEntries(new FormData(form).entries());
+        const formData = Object.fromEntries(new FormData(form).entries());
+        const payload = {
+          ...formData,
+          language: activeLang,
+          continuation_preference: activeLang === 'es'
+            ? (contInput.value === 'call' ? 'videollamada_15min' : 'mensaje_24h')
+            : 'written_async'
+        };
 
         try{
           if(FORMSPREE_ENDPOINT.includes('REPLACE_WITH_YOUR_ID')){
@@ -2052,15 +2329,27 @@ Object.assign(TRANSLATIONS.es, {
             }
           }
 
-          form.style.display = 'none';
-          successView.classList.add('visible');
+          if(activeLang === 'es' && contInput.value === 'call'){
+            if(modalEyebrow){ modalEyebrow.textContent = copy.calHeaderEyebrow; }
+            if(modalTitle){ modalTitle.textContent = copy.calHeaderTitle; }
+            if(modalDesc){ modalDesc.textContent = copy.calHeaderDesc; }
+            if(typeof window.mountSpanishCalEmbed === 'function'){
+              window.mountSpanishCalEmbed();
+            }
+          } else {
+            form.style.display = 'none';
+            successView.classList.add('visible');
+          }
         } catch(err){
           submitBtn.disabled = false;
-          submitLabel.textContent = 'Submit Studio Application';
-          errorBox.textContent = 'Unable to submit right now. Please try again in a moment.';
+          updateSubmitButtonText();
+          errorBox.textContent = copy.errorMsg;
           errorBox.classList.add('visible');
         }
       });
+
+      // Inicialización al cargar
+      window.syncModalFormLanguage(activeLang);
     })();
 
     // Fade-up on scroll
