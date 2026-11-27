@@ -368,7 +368,7 @@
   }
   .swatch{
     width:100%;
-    aspect-ratio:16/9;
+    aspect-ratio:16/10;
     border-radius:var(--radius);
     border:1px solid var(--hairline);
     margin-bottom:22px;
@@ -395,9 +395,9 @@
   .swatch.s1{ background:linear-gradient(135deg,#3a2e17,#8a6a2e 60%,#c9a35a); }
   .swatch.s2{ background:linear-gradient(135deg,#1c2b26,#3f6152 60%,#7fae95); }
   .swatch.s3{ background:linear-gradient(135deg,#0a0806,#5c3a2e 55%,#c98f6a); }
-  .swatch.s1 img{ filter:sepia(0.24) saturate(1.18) contrast(1.08) brightness(0.92); }
+  .swatch.s1 img{ object-position:50% 2%; filter:sepia(0.24) saturate(1.18) contrast(1.08) brightness(0.92); }
   .swatch.s2 img{ filter:saturate(0.76) hue-rotate(8deg) contrast(0.96) brightness(0.95); }
-  .swatch.s3 img{ filter:contrast(1.22) saturate(1.08) sepia(0.14) brightness(0.88); }
+  .swatch.s3 img{ object-position:50% 34%; filter:contrast(1.22) saturate(1.08) sepia(0.14) brightness(0.88); }
 
   .lut-card .lut-name{
     font-size:17px;
@@ -2061,7 +2061,7 @@ Object.assign(TRANSLATIONS.es, {
 
     // Unified Studio Application Form (ES / EN + conditional Cal.com handoff in ES)
     (function(){
-      const FORMSPREE_ENDPOINT = "https://formspree.io/f/REPLACE_WITH_YOUR_ID";
+      const FORMSPREE_ENDPOINT = "https://formspree.io/f/xgakbvzv";
 
       const FORM_COPY = {
         es: {
@@ -2095,7 +2095,7 @@ Object.assign(TRANSLATIONS.es, {
           submitMessage: "Enviar Solicitud",
           submitCall: "Continuar y Elegir Horario",
           submitting: "Enviando solicitud...",
-          errorMsg: "No se pudo enviar en este momento. Por favor intenta nuevamente.",
+          errorMsg: "No pudimos enviar tu solicitud. Intenta nuevamente en unos segundos.",
           successTitle: "Solicitud recibida.",
           successBody: "Gracias. Nuestro director de producción está revisando tu solicitud y te responderá por tu medio elegido en menos de 24 horas hábiles.",
           calHeaderEyebrow: "SOLICITUD ENVIADA · PASO 2 DE 2",
@@ -2133,7 +2133,7 @@ Object.assign(TRANSLATIONS.es, {
           submitMessage: "Submit Studio Application",
           submitCall: "Submit Studio Application",
           submitting: "Submitting Application...",
-          errorMsg: "Unable to submit right now. Please try again in a moment.",
+          errorMsg: "We couldn't submit your application. Please try again in a moment.",
           successTitle: "Application Received.",
           successBody: "Thank you. Our production lead is reviewing your portfolio and will reach out via your selected channel within 24 business hours with next steps for your calibration cut."
         }
@@ -2304,29 +2304,45 @@ Object.assign(TRANSLATIONS.es, {
         submitLabel.textContent = copy.submitting;
 
         const formData = Object.fromEntries(new FormData(form).entries());
+        const clientName = (formData.name || '').trim();
+        const channel = formData.preferred_channel || '';
+        const contactDetail = (formData.direct_contact || '').trim();
+        const continuationLabel = activeLang === 'es'
+          ? (contInput.value === 'call' ? 'Agendar videollamada de 15 min' : 'Avanzar por mensaje (respuesta en menos de 24 h)')
+          : 'Written async follow-up (EN)';
+
         const payload = {
-          ...formData,
-          language: activeLang,
-          continuation_preference: activeLang === 'es'
-            ? (contInput.value === 'call' ? 'videollamada_15min' : 'mensaje_24h')
-            : 'written_async'
+          _subject: activeLang === 'es'
+            ? `Nuevo Lead Zomnia Studios [ES] — ${clientName}`
+            : `New Studio Application [EN] — ${clientName}`,
+          Nombre: clientName,
+          "Estudio / Marca": (formData.studio_name || '').trim(),
+          "Web / Instagram": (formData.studio_url || '').trim(),
+          "Canal preferido": channel,
+          "Dato de contacto": contactDetail,
+          "Presupuesto USD": formData.monthly_investment || '',
+          Notas: (formData.workflow_notes || '').trim(),
+          Idioma: activeLang.toUpperCase(),
+          "Preferencia de continuación": continuationLabel
         };
 
+        if(channel === 'Email' && contactDetail){
+          payload.email = contactDetail;
+          payload._replyto = contactDetail;
+        }
+
         try{
-          if(FORMSPREE_ENDPOINT.includes('REPLACE_WITH_YOUR_ID')){
-            await new Promise(resolve => setTimeout(resolve, 650));
-          } else {
-            const response = await fetch(FORMSPREE_ENDPOINT, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-              },
-              body: JSON.stringify(payload)
-            });
-            if(!response.ok){
-              throw new Error('Submission failed');
-            }
+          const response = await fetch(FORMSPREE_ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if(!response.ok){
+            throw new Error('Submission failed');
           }
 
           if(activeLang === 'es' && contInput.value === 'call'){
