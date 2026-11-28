@@ -851,7 +851,8 @@
   }
   .en-field input::placeholder,
   .en-field textarea::placeholder{
-    color:var(--ink-mute);
+    color:rgba(236,232,224,0.3);
+    opacity:1;
   }
   .en-field input:focus,
   .en-field select:focus,
@@ -1346,17 +1347,17 @@
           <div class="en-grid-2">
             <div class="en-field">
               <label for="enNameRole" id="lblAppName">Nombre *</label>
-              <input type="text" id="enNameRole" name="name" required placeholder="Ej. Alex Mercer">
+              <input type="text" id="enNameRole" name="name" required placeholder="">
             </div>
             <div class="en-field">
               <label for="enStudioName" id="lblStudioName">Nombre del estudio o marca personal</label>
-              <input type="text" id="enStudioName" name="studio_name" placeholder="Ej. Mercer Cinema House">
+              <input type="text" id="enStudioName" name="studio_name" placeholder="">
             </div>
           </div>
 
           <div class="en-field">
             <label for="enStudioUrl" id="lblStudioUrl">Sitio web o Instagram</label>
-            <input type="text" id="enStudioUrl" name="studio_url" placeholder="https://... o @tuusuario">
+            <input type="text" id="enStudioUrl" name="studio_url" placeholder="">
           </div>
 
           <div class="en-field">
@@ -1367,7 +1368,7 @@
 
           <div class="en-field">
             <label for="enDirectContact" id="lblDirectContact">Dato de contacto *</label>
-            <input type="tel" id="enDirectContact" name="direct_contact" required placeholder="+1 (555) 000-0000">
+            <input type="tel" id="enDirectContact" name="direct_contact" required placeholder="nombre@estudio.com o WhatsApp">
           </div>
 
           <div class="en-field">
@@ -1377,7 +1378,7 @@
 
           <div class="en-field">
             <label for="enWorkflowNotes" id="lblWorkflowNotes">Notas de flujo y estilo</label>
-            <textarea id="enWorkflowNotes" name="workflow_notes" rows="2" placeholder="Cuéntanos brevemente tu volumen actual, software de edición o estilo visual."></textarea>
+            <textarea id="enWorkflowNotes" name="workflow_notes" rows="2" placeholder="Ej: 3 eventos/mes · DaVinci / Premiere · estilo cálido"></textarea>
           </div>
 
           <div class="en-field en-continue-wrap" id="esContinuationWrap">
@@ -2215,11 +2216,11 @@ const PORTFOLIO_REELS = [
           modalTitle: "Diagnóstico de Flujo y Estilo",
           modalDesc: "Comparte los datos de tu estudio. Revisamos cada solicitud en menos de 24 horas y avanzamos por el medio que prefieras.",
           lblName: "Nombre *",
-          phName: "Ej. Alex Mercer",
+          phName: "",
           lblStudioName: "Nombre del estudio o marca personal",
-          phStudioName: "Ej. Mercer Cinema House",
+          phStudioName: "",
           lblStudioUrl: "Sitio web o Instagram",
-          phStudioUrl: "https://... o @tuusuario",
+          phStudioUrl: "",
           lblChannel: "Medio de comunicación preferido *",
           lblDirectContact: "Dato de contacto *",
           lblInvestment: "Inversión mensual estimada en postproducción (USD) *",
@@ -2231,12 +2232,12 @@ const PORTFOLIO_REELS = [
             "$5,000+ USD / mes (Retainer White-Label dedicado)"
           ],
           lblNotes: "Notas de flujo y estilo",
-          phNotes: "Cuéntanos brevemente tu volumen actual, software de edición o estilo visual.",
+          phNotes: "Ej: 3 eventos/mes · DaVinci / Premiere · estilo cálido",
           channels: [
-            { label: "WhatsApp", placeholder: "+1 (555) 000-0000", type: "tel" },
+            { label: "WhatsApp", placeholder: "nombre@estudio.com o WhatsApp", type: "tel" },
             { label: "Email", placeholder: "nombre@estudio.com", type: "email" },
-            { label: "iMessage / SMS", placeholder: "+1 (555) 000-0000", type: "tel" },
-            { label: "Instagram DM", placeholder: "@tuusuario", type: "text" }
+            { label: "iMessage / SMS", placeholder: "", type: "tel" },
+            { label: "Instagram DM", placeholder: "", type: "text" }
           ],
           submitMessage: "Enviar Solicitud",
           submitCall: "Continuar y Elegir Horario",
@@ -2253,11 +2254,11 @@ const PORTFOLIO_REELS = [
           modalTitle: "Request a Calibration Cut",
           modalDesc: "Share your studio details below. We review applications within 24 hours and reply directly via your preferred written channel—zero sales calls required.",
           lblName: "Your Name *",
-          phName: "e.g., Alex Mercer",
+          phName: "",
           lblStudioName: "Studio or Personal Brand Name",
-          phStudioName: "e.g., Mercer Cinema House",
+          phStudioName: "",
           lblStudioUrl: "Website or Instagram URL",
-          phStudioUrl: "https://... or @studiohandle",
+          phStudioUrl: "",
           lblChannel: "Preferred Communication Channel *",
           lblDirectContact: "Direct Contact Detail *",
           lblInvestment: "Estimated Monthly Post-Production Investment (USD) *",
@@ -2269,12 +2270,12 @@ const PORTFOLIO_REELS = [
             "$5,000+ USD / month (Dedicated White-Label Retainer)"
           ],
           lblNotes: "Workflow & Style Notes",
-          phNotes: "Tell us briefly about your current backlog, editing software (Premiere / DaVinci), or visual style.",
+          phNotes: "e.g. 3 events/mo · DaVinci / Premiere · warm grade",
           channels: [
             { label: "Email", placeholder: "name@studio.com", type: "email" },
-            { label: "WhatsApp", placeholder: "+1 (555) 000-0000", type: "tel" },
-            { label: "iMessage / SMS", placeholder: "+1 (555) 000-0000", type: "tel" },
-            { label: "Instagram DM", placeholder: "@studiohandle", type: "text" }
+            { label: "WhatsApp", placeholder: "name@studio.com or WhatsApp", type: "tel" },
+            { label: "iMessage / SMS", placeholder: "", type: "tel" },
+            { label: "Instagram DM", placeholder: "", type: "text" }
           ],
           submitMessage: "Submit Studio Application",
           submitCall: "Submit Studio Application",
