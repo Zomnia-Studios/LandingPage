@@ -456,7 +456,7 @@
 
   .reel{
     position:relative;
-    aspect-ratio:16/10;
+    aspect-ratio:16/9;
     border-radius:var(--radius);
     overflow:hidden;
     border:1px solid var(--hairline);
@@ -529,7 +529,7 @@
   .reel::before{
     content:'';
     position:absolute; inset:0;
-    background:linear-gradient(0deg, rgba(0,0,0,0.55), transparent 55%);
+    background:linear-gradient(0deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.35) 48%, transparent 78%);
     z-index:1;
   }
   .reel .play{
@@ -999,6 +999,156 @@
     margin:0 auto;
   }
 
+  /* ---------- Video Showcase Modal (HTML5 Native 16:9) ---------- */
+  .reel .thumb{
+    pointer-events:none;
+  }
+  .video-modal-overlay{
+    align-items:center;
+  }
+  .video-modal-box{
+    width:95%;
+    max-width:980px;
+    margin:auto 0;
+    padding:22px 24px 24px;
+    background:var(--bg-1);
+    border:1px solid var(--hairline);
+  }
+  .video-modal-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:16px;
+  }
+  .video-modal-titles{
+    min-width:0;
+  }
+  .video-modal-eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:4px;
+  }
+  .video-modal-head h3{
+    margin:0;
+    font-size:18px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .video-modal-close{
+    position:static;
+    flex-shrink:0;
+  }
+  .video-frame-wrap{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9;
+    background:#050505;
+    border:1px solid var(--hairline);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .video-frame-wrap video{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:contain;
+    background:#050505;
+  }
+  @media (max-width:640px){
+    .video-modal-box{
+      width:100%;
+      padding:16px 12px 14px;
+    }
+    .video-modal-head h3{
+      font-size:15px;
+    }
+  }
+
+  /* ---------- Video Showcase Modal (HTML5 Native 16:9) ---------- */
+  .reel .thumb{
+    pointer-events:none;
+    opacity:0.55;
+  }
+  .reel:hover .thumb{
+    opacity:0.85;
+  }
+  .video-modal-overlay{
+    align-items:center;
+  }
+  .video-modal-box{
+    width:95%;
+    max-width:980px;
+    margin:auto 0;
+    padding:22px 24px 24px;
+    background:var(--bg-1);
+    border:1px solid var(--hairline);
+  }
+  .video-modal-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:16px;
+  }
+  .video-modal-titles{
+    min-width:0;
+  }
+  .video-modal-eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:4px;
+  }
+  .video-modal-head h3{
+    margin:0;
+    font-size:18px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .video-modal-close{
+    position:static;
+    flex-shrink:0;
+  }
+  .video-frame-wrap{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9;
+    background:#050505;
+    border:1px solid var(--hairline);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .video-frame-wrap video{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:contain;
+    background:#050505;
+  }
+  @media (max-width:640px){
+    .video-modal-box{
+      width:100%;
+      padding:16px 12px 14px;
+    }
+    .video-modal-head h3{
+      font-size:15px;
+    }
+  }
+
   /* fade-in on scroll */
   .fade-up{
     opacity:0;
@@ -1274,6 +1424,24 @@
         <h3 id="legalModalTitle">Documento Legal</h3>
       </div>
       <div class="legal-body" id="legalModalBody"></div>
+    </div>
+  </div>
+
+  
+
+<!-- MODAL: Reproductor Cinematográfico HTML5 -->
+  <div class="modal-overlay video-modal-overlay" id="videoModal" aria-hidden="true">
+    <div class="modal-box video-modal-box" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+      <div class="video-modal-head">
+        <div class="video-modal-titles">
+          <div class="video-modal-eyebrow" id="videoModalEyebrow">MUESTRA AUTORIZADA</div>
+          <h3 id="videoModalTitle">Título de la pieza</h3>
+        </div>
+        <button type="button" class="modal-close video-modal-close" id="videoModalClose" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="video-frame-wrap">
+        <video id="videoModalPlayer" controls autoplay playsinline preload="metadata" controlsList="nodownload"></video>
+      </div>
     </div>
   </div>
 
@@ -1664,85 +1832,63 @@ Object.assign(TRANSLATIONS.es, {
         "modal.desc": "Seleziona un orario per valutare il tuo carico di post-produzione, la linea visiva e la fattibilità di un montaggio di calibrazione."
       });
 
-// Arreglo de muestras de portafolio: 3 activas en pantalla (fila única) + 3 comentadas para reactivar luego
-      const PORTFOLIO_REELS = [
+const PORTFOLIO_REELS = [
         {
-          id: "tuscany",
-          titleEs: "Ceremonia · Toscana",
-          titleEn: "Ceremony · Tuscany",
-          duration: "02:14 · 4K DELIVER",
-          // REEMPLAZAR thumbnailUrl por tu miniatura real y videoUrl por tu enlace de Vimeo/Frame.io/MP4
-          thumbnailUrl: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=80",
-          videoUrl: ""
+          id: "boda-palacio-del-sol",
+          titleEs: "Wedding Teaser · 60s Cut",
+          titleEn: "Wedding Teaser · 60s Cut",
+          duration: "00:59 · 1080P DELIVER",
+          videoUrl: "https://pub-7a14b35fced0410abb555bb0004059fd.r2.dev/Wedding%20-%20Highlight.mp4",
+          thumbnailUrl: "https://pub-7a14b35fced0410abb555bb0004059fd.r2.dev/miniatura-wedding.jpg"
         },
         {
-          id: "amalfi",
-          titleEs: "Editorial Film · Amalfi",
-          titleEn: "Editorial Film · Amalfi",
-          duration: "04:41 · 4K DELIVER",
-          // REEMPLAZAR thumbnailUrl por tu miniatura real y videoUrl por tu enlace de Vimeo/Frame.io/MP4
-          thumbnailUrl: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1000&q=80",
-          videoUrl: ""
+          id: "xv-gala-edition",
+          titleEs: "Quinceañera Highlight · Editorial",
+          titleEn: "Quinceañera Highlight · Editorial",
+          duration: "01:09 · 1080P DELIVER",
+          videoUrl: "https://pub-7a14b35fced0410abb555bb0004059fd.r2.dev/Sweet%20XV%20-%20Highlight.mp4",
+          thumbnailUrl: "https://pub-7a14b35fced0410abb555bb0004059fd.r2.dev/miniatura-xv.jpg"
         },
         {
-          id: "provence",
-          titleEs: "Documental · Provenza",
-          titleEn: "Documentary · Provence",
-          duration: "05:12 · 4K DELIVER",
-          // REEMPLAZAR thumbnailUrl por tu miniatura real y videoUrl por tu enlace de Vimeo/Frame.io/MP4
-          thumbnailUrl: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1000&q=80",
-          videoUrl: ""
+          id: "xv-jasmine-gardens",
+          titleEs: "Quinceañera Teaser · 60s Cut",
+          titleEn: "Quinceañera Teaser · 60s Cut",
+          duration: "00:59 · 1080P DELIVER",
+          videoUrl: "https://pub-7a14b35fced0410abb555bb0004059fd.r2.dev/Sweet%20XV%20-%20Highlight%202.mp4",
+          thumbnailUrl: "https://pub-7a14b35fced0410abb555bb0004059fd.r2.dev/miniatura-xv2.jpg"
         }
-        /* --- MUESTRAS ADICIONALES LISTAS PARA REACTIVAR ---
-        ,{
-          id: "dubai",
-          titleEs: "Highlight Reel · Dubái",
-          titleEn: "Highlight Reel · Dubai",
-          duration: "03:02 · 4K DELIVER",
-          thumbnailUrl: "",
-          videoUrl: ""
-        },
-        {
-          id: "ibiza",
-          titleEs: "Same Day Edit · Ibiza",
-          titleEn: "Same-Day Edit · Ibiza",
-          duration: "01:58 · 4K DELIVER",
-          thumbnailUrl: "",
-          videoUrl: ""
-        },
-        {
-          id: "marrakech",
-          titleEs: "Ceremonia · Marrakech",
-          titleEn: "Ceremony · Marrakech",
-          duration: "02:47 · 4K DELIVER",
-          thumbnailUrl: "",
-          videoUrl: ""
-        }
-        */
       ];
 
       function renderPortfolio(lang){
         const grid = document.getElementById('portfolioGrid');
         if(!grid) return;
-        grid.innerHTML = PORTFOLIO_REELS.map(item => {
+        grid.innerHTML = PORTFOLIO_REELS.map((item, idx) => {
           const title = lang === 'en' ? item.titleEn : item.titleEs;
-          const imgTag = item.thumbnailUrl
-            ? `<img class="thumb" src="${item.thumbnailUrl}" alt="${title}" loading="lazy" onerror="this.style.opacity='0'">`
-            : '';
-          const dataVideo = item.videoUrl ? ` data-video-url="${item.videoUrl}"` : '';
           return `
-            <div class="reel fade-up in"${dataVideo}>
-              ${imgTag}
+            <div class="reel fade-up in" role="button" tabindex="0" data-reel-index="${idx}">
+              <img class="thumb" src="${item.thumbnailUrl}" alt="${title}" loading="lazy" onerror="this.style.opacity='0'">
               <div class="play"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4L20 12L6 20V4Z" fill="#ece8e0"/></svg></div>
               <div class="meta"><span class="title">${title}</span>${item.duration}</div>
             </div>
           `;
         }).join('');
 
-        grid.querySelectorAll('.reel[data-video-url]').forEach(card => {
-          card.addEventListener('click', () => {
-            const url = card.getAttribute('data-video-url');
-            if(url){ window.open(url, '_blank', 'noopener'); }
+        grid.querySelectorAll('.reel[data-reel-index]').forEach(card => {
+          const triggerPlay = () => {
+            const idx = Number(card.getAttribute('data-reel-index'));
+            const item = PORTFOLIO_REELS[idx];
+            if(item && typeof window.openVideoModal === 'function'){
+              const activeLang = document.documentElement.lang === 'en' ? 'en' : 'es';
+              const title = activeLang === 'en' ? item.titleEn : item.titleEs;
+              window.openVideoModal(item.videoUrl, item.thumbnailUrl, title, item.duration);
+            }
+          };
+          card.addEventListener('click', triggerPlay);
+          card.addEventListener('keydown', (e) => {
+            if(e.key === 'Enter' || e.key === ' '){
+              e.preventDefault();
+              triggerPlay();
+            }
           });
         });
       }
@@ -2366,6 +2512,116 @@ Object.assign(TRANSLATIONS.es, {
 
       // Inicialización al cargar
       window.syncModalFormLanguage(activeLang);
+    })();
+
+// Cinematic HTML5 Video Modal Controller
+    (function(){
+      const videoModal = document.getElementById('videoModal');
+      const closeBtn = document.getElementById('videoModalClose');
+      const eyebrowEl = document.getElementById('videoModalEyebrow');
+      const titleEl = document.getElementById('videoModalTitle');
+      const player = document.getElementById('videoModalPlayer');
+      let lastFocused = null;
+
+      if(!videoModal || !player) return;
+
+      window.openVideoModal = function(videoUrl, title, duration){
+        const isEn = document.documentElement.lang === 'en';
+        eyebrowEl.textContent = (isEn ? 'CLEARED SAMPLE' : 'MUESTRA AUTORIZADA') + (duration ? ' · ' + duration : '');
+        titleEl.textContent = title || '';
+        closeBtn.setAttribute('aria-label', isEn ? 'Close' : 'Cerrar');
+
+        lastFocused = document.activeElement;
+        videoModal.classList.add('open');
+        videoModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        if(videoUrl && !videoUrl.includes('[')){
+          player.src = videoUrl;
+          const playPromise = player.play();
+          if(playPromise && typeof playPromise.catch === 'function'){
+            playPromise.catch(() => {});
+          }
+        }
+        closeBtn.focus();
+      };
+
+      function closeVideoModal(){
+        player.pause();
+        player.removeAttribute('src');
+        player.currentTime = 0;
+        player.load();
+
+        videoModal.classList.remove('open');
+        videoModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if(lastFocused){ lastFocused.focus(); }
+      }
+
+      closeBtn.addEventListener('click', closeVideoModal);
+      videoModal.addEventListener('click', (e) => {
+        if(e.target === videoModal){ closeVideoModal(); }
+      });
+      document.addEventListener('keydown', (e) => {
+        if(e.key === 'Escape' && videoModal.classList.contains('open')){
+          closeVideoModal();
+        }
+      });
+    })();
+
+    // Cinematic HTML5 Video Modal Controller
+    (function(){
+      const videoModal = document.getElementById('videoModal');
+      const closeBtn = document.getElementById('videoModalClose');
+      const eyebrowEl = document.getElementById('videoModalEyebrow');
+      const titleEl = document.getElementById('videoModalTitle');
+      const player = document.getElementById('videoModalPlayer');
+      let lastFocused = null;
+
+      if(!videoModal || !player) return;
+
+      window.openVideoModal = function(videoUrl, posterUrl, title, duration){
+        const isEn = document.documentElement.lang === 'en';
+        eyebrowEl.textContent = (isEn ? 'CLEARED SAMPLE' : 'MUESTRA AUTORIZADA') + (duration ? ' · ' + duration : '');
+        titleEl.textContent = title || '';
+        closeBtn.setAttribute('aria-label', isEn ? 'Close' : 'Cerrar');
+
+        lastFocused = document.activeElement;
+        videoModal.classList.add('open');
+        videoModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        if(posterUrl){ player.poster = posterUrl; }
+        player.src = videoUrl;
+        const playPromise = player.play();
+        if(playPromise && typeof playPromise.catch === 'function'){
+          playPromise.catch(() => {});
+        }
+        closeBtn.focus();
+      };
+
+      function closeVideoModal(){
+        player.pause();
+        player.removeAttribute('src');
+        player.removeAttribute('poster');
+        player.currentTime = 0;
+        player.load();
+
+        videoModal.classList.remove('open');
+        videoModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if(lastFocused){ lastFocused.focus(); }
+      }
+
+      closeBtn.addEventListener('click', closeVideoModal);
+      videoModal.addEventListener('click', (e) => {
+        if(e.target === videoModal){ closeVideoModal(); }
+      });
+      document.addEventListener('keydown', (e) => {
+        if(e.key === 'Escape' && videoModal.classList.contains('open')){
+          closeVideoModal();
+        }
+      });
     })();
 
     // Fade-up on scroll
