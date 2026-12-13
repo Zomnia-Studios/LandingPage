@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Zomnia Studios — Convocatoria de Editores</title>
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#0a0a0a;
+    --bg-1:#121210;
+    --hairline:#2a2a24;
+    --hairline-soft:#1d1d18;
+    --ink:#ece8e0;
+    --ink-dim:#a5a196;
+    --ink-mute:#726e64;
+    --gold:#b99a63;
+    --gold-dim:#8a7248;
+    --radius:2px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--bg-0);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  ::selection{ background:var(--gold-dim); color:var(--bg-0); }
+  .mono{ font-family:'JetBrains Mono', monospace; letter-spacing:0.08em; }
+
+  .reg-mark{
+    position:fixed;
+    width:18px; height:18px;
+    z-index:60;
+    pointer-events:none;
+    opacity:0.55;
+  }
+  .reg-mark svg{ width:100%; height:100%; display:block; }
+  .reg-mark.tl{ top:18px; left:18px; }
+  .reg-mark.tr{ top:18px; right:18px; }
+  .reg-mark.bl{ bottom:18px; left:18px; }
+  .reg-mark.br{ bottom:18px; right:18px; }
+  @media (max-width:640px){ .reg-mark{ display:none; } }
+
+  .ticker{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 40px;
+    background:rgba(10,10,10,0.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--hairline-soft);
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .brand img{
+    height:38px;
+    width:auto;
+    display:block;
+  }
+  .brand-text{
+    font-weight:700;
+    font-size:17px;
+    letter-spacing:0.015em;
+    color:var(--ink);
+  }
+  .brand-text em{
+    font-style:normal;
+    color:var(--gold);
+    font-weight:600;
+  }
+  .ticker-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.12em;
+    color:var(--ink-mute);
+  }
+  @media (max-width:640px){
+    .ticker{ padding:12px 20px; }
+    .ticker-tag{ display:none; }
+  }
+
+  .wrap{
+    max-width:860px;
+    margin:0 auto;
+    padding:80px 28px 110px;
+  }
+  @media (max-width:640px){
+    .wrap{ padding:52px 18px 80px; }
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:20px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:24px; height:1px;
+    background:var(--gold-dim);
+    display:inline-block;
+    flex-shrink:0;
+  }
+
+  h1{
+    font-size:clamp(2rem, 4.4vw, 3.3rem);
+    line-height:1.08;
+    letter-spacing:-0.025em;
+    font-weight:700;
+    margin:0 0 22px;
+    max-width:19ch;
+  }
+  .sub{
+    font-size:16.5px;
+    line-height:1.75;
+    color:var(--ink-dim);
+    max-width:62ch;
+    margin:0 0 48px;
+  }
+
+  .card{
+    background:var(--bg-1);
+    border:1px solid var(--hairline);
+    border-radius:var(--radius);
+    padding:36px 34px;
+  }
+  @media (max-width:640px){
+    .card{ padding:24px 18px; }
+  }
+
+  .form{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+  }
+  .grid-2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+  }
+  @media (max-width:640px){
+    .grid-2{ grid-template-columns:1fr; }
+  }
+
+  .field{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .field label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+  }
+  .field-hint{
+    font-size:13.5px;
+    line-height:1.6;
+    color:var(--ink-dim);
+    margin:0 0 6px;
+  }
+
+  .field input,
+  .field select,
+  .field textarea{
+    width:100%;
+    background:var(--bg-0);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:var(--radius);
+    padding:12px 14px;
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:14px;
+    outline:none;
+    transition:border-color 0.2s ease;
+  }
+  .field select option{
+    background:var(--bg-0);
+    color:var(--ink);
+  }
+  .field input::placeholder,
+  .field textarea::placeholder{
+    color:rgba(236,232,224,0.3);
+    opacity:1;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus{
+    border-color:var(--gold);
+  }
+  .field textarea{
+    resize:vertical;
+    min-height:92px;
+  }
+
+  /* Software multi-select pills */
+  .soft-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .soft-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--bg-0);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:var(--radius);
+    padding:10px 14px;
+    font-size:13.5px;
+    color:var(--ink-dim);
+    cursor:pointer;
+    user-select:none;
+    transition:border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  }
+  .soft-pill input{
+    display:none;
+  }
+  .soft-pill.active{
+    border-color:var(--gold);
+    background:rgba(185,154,99,0.12);
+    color:var(--gold);
+  }
+
+  /* Portfolio dynamic rows */
+  .portfolio-box{
+    border-top:1px solid var(--hairline-soft);
+    border-bottom:1px solid var(--hairline-soft);
+    padding:22px 0;
+  }
+  .portfolio-rows{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-top:8px;
+  }
+  .project-row{
+    display:grid;
+    grid-template-columns:1.1fr 1.6fr 0.9fr auto;
+    gap:10px;
+    align-items:end;
+    background:rgba(10,10,10,0.6);
+    border:1px solid var(--hairline-soft);
+    padding:14px;
+    border-radius:var(--radius);
+  }
+  @media (max-width:740px){
+    .project-row{
+      grid-template-columns:1fr;
+    }
+  }
+  .project-col{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .project-col span{
+    font-family:'JetBrains Mono', monospace;
+    font-size:9.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-mute);
+  }
+  .remove-row{
+    background:transparent;
+    border:1px solid var(--hairline);
+    color:var(--ink-mute);
+    height:42px;
+    padding:0 12px;
+    border-radius:var(--radius);
+    cursor:pointer;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    transition:border-color 0.2s ease, color 0.2s ease;
+  }
+  .remove-row:hover{
+    border-color:#e08a7b;
+    color:#e08a7b;
+  }
+  .add-row-btn{
+    margin-top:14px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:transparent;
+    border:1px dashed var(--gold-dim);
+    color:var(--gold);
+    padding:10px 16px;
+    border-radius:var(--radius);
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    cursor:pointer;
+    transition:background 0.2s ease, border-color 0.2s ease;
+  }
+  .add-row-btn:hover{
+    background:rgba(185,154,99,0.08);
+    border-color:var(--gold);
+  }
+  .add-row-btn:disabled{
+    opacity:0.4;
+    cursor:not-allowed;
+  }
+
+  .form-error{
+    display:none;
+    font-size:13px;
+    color:#e08a7b;
+    margin:0;
+  }
+  .form-error.visible{
+    display:block;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    padding:16px 30px;
+    background:var(--ink);
+    color:var(--bg-0);
+    font-weight:600;
+    font-size:14px;
+    font-family:'Inter', sans-serif;
+    border-radius:var(--radius);
+    border:none;
+    cursor:pointer;
+    transition:background 0.25s ease, transform 0.25s ease;
+  }
+  .btn:hover{ background:var(--gold); transform:translateY(-1px); }
+  .btn:disabled{ opacity:0.65; cursor:not-allowed; transform:none; }
+
+  .success{
+    display:none;
+    text-align:center;
+    padding:42px 16px;
+  }
+  .success.visible{ display:block; }
+  .check{
+    width:54px; height:54px;
+    margin:0 auto 20px;
+    border-radius:50%;
+    border:1px solid var(--gold);
+    background:rgba(185,154,99,0.1);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .check svg{ width:24px; height:24px; }
+  .success h2{
+    font-size:24px;
+    margin:0 0 12px;
+    color:var(--ink);
+  }
+  .success p{
+    font-size:15px;
+    line-height:1.7;
+    color:var(--ink-dim);
+    max-width:46ch;
+    margin:0 auto;
+  }
+</style>
+</head>
+<body>
+
+  <div class="reg-mark tl"><svg viewBox="0 0 18 18"><line x1="9" y1="0" x2="9" y2="18" stroke="#b99a63" stroke-width="1"/><line x1="0" y1="9" x2="18" y2="9" stroke="#b99a63" stroke-width="1"/><circle cx="9" cy="9" r="5" fill="none" stroke="#b99a63" stroke-width="1"/></svg></div>
+  <div class="reg-mark tr"><svg viewBox="0 0 18 18"><line x1="9" y1="0" x2="9" y2="18" stroke="#b99a63" stroke-width="1"/><line x1="0" y1="9" x2="18" y2="9" stroke="#b99a63" stroke-width="1"/><circle cx="9" cy="9" r="5" fill="none" stroke="#b99a63" stroke-width="1"/></svg></div>
+  <div class="reg-mark bl"><svg viewBox="0 0 18 18"><line x1="9" y1="0" x2="9" y2="18" stroke="#b99a63" stroke-width="1"/><line x1="0" y1="9" x2="18" y2="9" stroke="#b99a63" stroke-width="1"/><circle cx="9" cy="9" r="5" fill="none" stroke="#b99a63" stroke-width="1"/></svg></div>
+  <div class="reg-mark br"><svg viewBox="0 0 18 18"><line x1="9" y1="0" x2="9" y2="18" stroke="#b99a63" stroke-width="1"/><line x1="0" y1="9" x2="18" y2="9" stroke="#b99a63" stroke-width="1"/><circle cx="9" cy="9" r="5" fill="none" stroke="#b99a63" stroke-width="1"/></svg></div>
+
+  <header class="ticker">
+    <div class="brand">
+      <img src="/logo1.png" alt="Zomnia Studios" onerror="this.src='../logo1.png'">
+      <span class="brand-text">ZOMNIA <em>STUDIOS</em></span>
+    </div>
+    <span class="ticker-tag">PORTAL INTERNO DE SELECCIÓN · NDA</span>
+  </header>
+
+  <main class="wrap">
+    <div class="eyebrow">CONVOCATORIA CERRADA · RED DE POSTPRODUCCIÓN</div>
+    <h1>Buscamos editores obsesionados con la narrativa y el detalle.</h1>
+    <p class="sub">Trabaja en proyectos internacionales de bodas y eventos sociales con flujo organizado, briefs claros y pagos puntuales en USD, sin perder tiempo buscando clientes ni negociando revisiones interminables.</p>
+
+    <div class="card">
+      <form class="form" id="talentForm">
+        <div class="grid-2">
+          <div class="field">
+            <label for="fullName">Nombre completo *</label>
+            <input type="text" id="fullName" name="full_name" required>
+          </div>
+          <div class="field">
+            <label for="countryTz">País y zona horaria *</label>
+            <input type="text" id="countryTz" name="country_timezone" required placeholder="Ej: Argentina (GMT-3)">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="contactDetail">WhatsApp / Email de contacto *</label>
+            <input type="text" id="contactDetail" name="contact_detail" required placeholder="Ej: +54 9 11... o correo@dominio.com">
+          </div>
+          <div class="field">
+            <label for="experience">Años de experiencia editando bodas/eventos *</label>
+            <select id="experience" name="experience_years" required>
+              <option value="" disabled selected>Selecciona un rango...</option>
+              <option value="Menos de 2 años">Menos de 2 años</option>
+              <option value="2 a 5 años">2 a 5 años</option>
+              <option value="5 a 10 años">5 a 10 años</option>
+              <option value="Más de 10 años">Más de 10 años</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Software principal *</label>
+          <div class="soft-grid" id="softwareGroup">
+            <label class="soft-pill"><input type="checkbox" name="software" value="DaVinci Resolve">DaVinci Resolve</label>
+            <label class="soft-pill"><input type="checkbox" name="software" value="Adobe Premiere Pro">Adobe Premiere Pro</label>
+            <label class="soft-pill"><input type="checkbox" name="software" value="Final Cut Pro">Final Cut Pro</label>
+            <label class="soft-pill"><input type="checkbox" name="software" value="After Effects">After Effects</label>
+          </div>
+        </div>
+
+        <div class="field portfolio-box">
+          <label>Portafolio y Valoración de Tarifa *</label>
+          <p class="field-hint">Comparte entre 2 y 5 enlaces a tus mejores trabajos (Vimeo, Frame.io, YouTube o Drive) e indica al lado qué tarifa en USD consideras justa por el trabajo que implicó editar cada pieza específica.</p>
+          <div class="portfolio-rows" id="portfolioRows"></div>
+          <div>
+            <button type="button" class="add-row-btn" id="addProjectBtn">+ Agregar otro proyecto</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="availability">Disponibilidad semanal estimada y notas adicionales</label>
+          <textarea id="availability" name="availability_notes" placeholder="Ej: 25 horas semanales · experiencia con color en S-Log3 / C-Log · equipo propio"></textarea>
+        </div>
+
+        <p class="form-error" id="talentError"></p>
+
+        <button type="submit" class="btn" id="talentSubmitBtn">
+          <span id="talentSubmitLabel">Enviar Postulación</span> <span>→</span>
+        </button>
+      </form>
+
+      <div class="success" id="talentSuccess" aria-live="polite">
+        <div class="check">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#b99a63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h2>Postulación recibida.</h2>
+        <p>Gracias por compartir tu trabajo. Nuestro equipo de dirección revisará tus enlaces y tarifas de referencia; si tu perfil encaja con las vacantes actuales de la red, te contactaremos de forma directa.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function(){
+      const FORMSPREE_ENDPOINT = "https://formspree.io/f/xgakbvzv";
+      const MIN_ROWS = 2;
+      const MAX_ROWS = 5;
+
+      const form = document.getElementById('talentForm');
+      const rowsContainer = document.getElementById('portfolioRows');
+      const addBtn = document.getElementById('addProjectBtn');
+      const softwarePills = document.querySelectorAll('#softwareGroup .soft-pill');
+      const submitBtn = document.getElementById('talentSubmitBtn');
+      const submitLabel = document.getElementById('talentSubmitLabel');
+      const errorBox = document.getElementById('talentError');
+      const successView = document.getElementById('talentSuccess');
+
+      softwarePills.forEach(pill => {
+        const cb = pill.querySelector('input[type="checkbox"]');
+        cb.addEventListener('change', () => {
+          pill.classList.toggle('active', cb.checked);
+        });
+      });
+
+      function updateRowControls(){
+        const rows = rowsContainer.querySelectorAll('.project-row');
+        addBtn.disabled = rows.length >= MAX_ROWS;
+        rows.forEach((row, idx) => {
+          const removeBtn = row.querySelector('.remove-row');
+          if(removeBtn){
+            removeBtn.style.display = idx >= MIN_ROWS ? 'inline-block' : 'none';
+          }
+        });
+      }
+
+      function createProjectRow(){
+        const row = document.createElement('div');
+        row.className = 'project-row';
+        row.innerHTML = `
+          <div class="project-col">
+            <span>Tipo de pieza</span>
+            <input type="text" class="proj-type" placeholder="Ej: Teaser 60s / Highlight 5 min">
+          </div>
+          <div class="project-col">
+            <span>URL del proyecto *</span>
+            <input type="url" class="proj-url" required placeholder="https://vimeo.com/...">
+          </div>
+          <div class="project-col">
+            <span>Tarifa estimada (USD) *</span>
+            <input type="text" class="proj-rate" required placeholder="Ej: $180 USD">
+          </div>
+          <button type="button" class="remove-row" aria-label="Quitar proyecto">✕</button>
+        `;
+
+        row.querySelector('.remove-row').addEventListener('click', () => {
+          if(rowsContainer.querySelectorAll('.project-row').length > MIN_ROWS){
+            row.remove();
+            updateRowControls();
+          }
+        });
+
+        rowsContainer.appendChild(row);
+        updateRowControls();
+      }
+
+      for(let i = 0; i < MIN_ROWS; i++){ createProjectRow(); }
+
+      addBtn.addEventListener('click', () => {
+        if(rowsContainer.querySelectorAll('.project-row').length < MAX_ROWS){
+          createProjectRow();
+        }
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorBox.textContent = '';
+        errorBox.classList.remove('visible');
+
+        const selectedSoftware = Array.from(document.querySelectorAll('#softwareGroup input[type="checkbox"]:checked'))
+          .map(cb => cb.value);
+
+        if(selectedSoftware.length === 0){
+          errorBox.textContent = 'Selecciona al menos un software principal.';
+          errorBox.classList.add('visible');
+          return;
+        }
+
+        const fullName = document.getElementById('fullName').value.trim();
+        const projects = Array.from(rowsContainer.querySelectorAll('.project-row')).map((row, idx) => ({
+          pieza: idx + 1,
+          tipo: row.querySelector('.proj-type').value.trim() || 'No especificado',
+          url: row.querySelector('.proj-url').value.trim(),
+          tarifa_usd: row.querySelector('.proj-rate').value.trim()
+        }));
+
+        const payload = {
+          _subject: `Postulación Editor Zomnia — ${fullName}`,
+          tipo: "editor_application",
+          "Nombre completo": fullName,
+          "País y zona horaria": document.getElementById('countryTz').value.trim(),
+          "Contacto directo": document.getElementById('contactDetail').value.trim(),
+          "Software principal": selectedSoftware.join(', '),
+          "Experiencia en bodas/eventos": document.getElementById('experience').value,
+          "Disponibilidad y notas": document.getElementById('availability').value.trim()
+        };
+
+        projects.forEach(p => {
+          payload[`Proyecto ${p.pieza}`] = `[${p.tipo}] ${p.url} — Tarifa justa: ${p.tarifa_usd}`;
+        });
+
+        submitBtn.disabled = true;
+        submitLabel.textContent = 'Enviando postulación...';
+
+        try{
+          const res = await fetch(FORMSPREE_ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if(!res.ok){ throw new Error('Request failed'); }
+
+          form.style.display = 'none';
+          successView.classList.add('visible');
+        } catch(err){
+          submitBtn.disabled = false;
+          submitLabel.textContent = 'Enviar Postulación';
+          errorBox.textContent = 'No pudimos enviar tu postulación. Intenta nuevamente en unos segundos.';
+          errorBox.classList.add('visible');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
