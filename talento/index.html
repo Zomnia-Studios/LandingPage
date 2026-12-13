@@ -24,7 +24,7 @@
     --gold:#c8a97e;
     --gold-dim:rgba(200,169,126,0.45);
     --radius-sm:8px;
-    --radius-lg:14px;
+    --radius-lg:16px;
   }
 
   *{ box-sizing:border-box; }
@@ -82,7 +82,7 @@
   }
 
   .wrap{
-    max-width:860px;
+    max-width:880px;
     margin:0 auto;
     padding:76px 28px 110px;
   }
@@ -110,7 +110,7 @@
   }
 
   h1{
-    font-size:clamp(2rem, 4.4vw, 3.3rem);
+    font-size:clamp(2rem, 4.4vw, 3.2rem);
     line-height:1.08;
     letter-spacing:-0.025em;
     font-weight:700;
@@ -129,7 +129,7 @@
     background:var(--bg-1);
     border:1px solid var(--hairline);
     border-radius:var(--radius-lg);
-    padding:36px 34px;
+    padding:40px 38px;
     box-shadow:0 24px 70px rgba(0,0,0,0.45);
   }
   @media (max-width:640px){
@@ -139,7 +139,7 @@
   .form{
     display:flex;
     flex-direction:column;
-    gap:22px;
+    gap:26px;
   }
   .grid-2{
     display:grid;
@@ -164,12 +164,13 @@
   }
   .field-hint{
     font-size:13.5px;
-    line-height:1.6;
+    line-height:1.65;
     color:var(--ink-dim);
-    margin:0 0 6px;
+    margin:0;
   }
 
-  .field input,
+  .field input[type="text"],
+  .field input[type="url"],
   .field textarea{
     width:100%;
     background:var(--bg-input);
@@ -197,7 +198,7 @@
     min-height:92px;
   }
 
-  /* Custom Dropdown (sin <select> nativo) */
+  /* Custom Dropdown */
   .custom-select{
     position:relative;
     width:100%;
@@ -282,7 +283,7 @@
     font-weight:500;
   }
 
-  /* Software multi-select pills */
+  /* Software multi-select pills (Sentence case) */
   .soft-grid{
     display:flex;
     flex-wrap:wrap;
@@ -291,7 +292,6 @@
   .soft-pill{
     display:inline-flex;
     align-items:center;
-    gap:8px;
     background:var(--bg-input);
     border:1px solid rgba(255,255,255,0.10);
     border-radius:var(--radius-sm);
@@ -313,34 +313,83 @@
   }
   .soft-pill.active{
     border-color:var(--gold);
-    background:rgba(200,169,126,0.12);
+    background:rgba(200,169,126,0.14);
     color:var(--gold);
   }
 
-  /* Portfolio dynamic rows */
+  /* Portfolio Section + Aviso NDA + Grilla 2x2 */
   .portfolio-box{
     border-top:1px solid var(--hairline-soft);
     border-bottom:1px solid var(--hairline-soft);
-    padding:22px 0;
+    padding:26px 0;
+    gap:14px;
+  }
+  .nda-notice{
+    background:#16161a;
+    border:1px solid rgba(255,255,255,0.06);
+    border-left:2px solid var(--gold);
+    border-radius:var(--radius-sm);
+    padding:13px 16px;
+    font-size:13.5px;
+    line-height:1.6;
+    color:var(--ink);
+  }
+  .nda-notice strong{
+    color:var(--gold);
+    font-weight:600;
   }
   .portfolio-rows{
     display:flex;
     flex-direction:column;
-    gap:12px;
-    margin-top:8px;
+    gap:16px;
+    margin-top:4px;
   }
-  .project-row{
-    display:grid;
-    grid-template-columns:1.1fr 1.6fr 0.9fr auto;
-    gap:10px;
-    align-items:end;
+  .project-card{
     background:rgba(22,22,26,0.45);
     border:1px solid var(--hairline);
-    padding:14px;
-    border-radius:10px;
+    border-radius:12px;
+    padding:18px 20px 20px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
   }
-  @media (max-width:740px){
-    .project-row{ grid-template-columns:1fr; }
+  .project-card-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .project-badge{
+    font-size:12px;
+    font-weight:600;
+    color:var(--gold);
+    letter-spacing:0.02em;
+  }
+  .remove-row{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.10);
+    color:var(--ink-dim);
+    padding:5px 11px;
+    border-radius:6px;
+    cursor:pointer;
+    font-family:'Inter', sans-serif;
+    font-size:12px;
+    font-weight:500;
+    transition:border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  }
+  .remove-row:hover{
+    border-color:rgba(224,138,123,0.6);
+    color:#e08a7b;
+    background:rgba(224,138,123,0.08);
+  }
+  .project-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px 16px;
+  }
+  @media (max-width:680px){
+    .project-card{ padding:16px 14px 18px; }
+    .project-grid{ grid-template-columns:1fr; }
   }
   .project-col{
     display:flex;
@@ -349,28 +398,12 @@
   }
   .project-col span{
     font-family:'Inter', sans-serif;
-    font-size:12px;
+    font-size:12.5px;
     font-weight:500;
-    color:var(--ink-dim);
-  }
-  .remove-row{
-    background:var(--bg-input);
-    border:1px solid var(--hairline);
-    color:var(--ink-mute);
-    height:42px;
-    padding:0 12px;
-    border-radius:var(--radius-sm);
-    cursor:pointer;
-    font-family:'Inter', sans-serif;
-    font-size:12px;
-    transition:border-color 0.2s ease, color 0.2s ease;
-  }
-  .remove-row:hover{
-    border-color:#e08a7b;
-    color:#e08a7b;
+    color:#d4d4d8;
   }
   .add-row-btn{
-    margin-top:14px;
+    margin-top:4px;
     display:inline-flex;
     align-items:center;
     gap:8px;
@@ -392,6 +425,70 @@
   .add-row-btn:disabled{
     opacity:0.4;
     cursor:not-allowed;
+  }
+
+  /* Custom Required NDA Checkbox */
+  .nda-check-wrap{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    background:#16161a;
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:10px;
+    padding:15px 16px;
+    cursor:pointer;
+    user-select:none;
+    transition:border-color 0.2s ease;
+  }
+  .nda-check-wrap:hover{
+    border-color:rgba(200,169,126,0.35);
+  }
+  .nda-check-wrap.is-invalid{
+    border-color:#e08a7b;
+    box-shadow:0 0 0 3px rgba(224,138,123,0.12);
+  }
+  .nda-check-input{
+    position:absolute;
+    opacity:0;
+    width:1px;
+    height:1px;
+    pointer-events:none;
+  }
+  .nda-check-box{
+    width:18px;
+    height:18px;
+    margin-top:2px;
+    flex-shrink:0;
+    border-radius:5px;
+    border:1px solid rgba(255,255,255,0.24);
+    background:var(--bg-0);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:border-color 0.2s ease, background 0.2s ease;
+  }
+  .nda-check-box svg{
+    width:12px;
+    height:12px;
+    opacity:0;
+    transform:scale(0.8);
+    transition:opacity 0.15s ease, transform 0.15s ease;
+  }
+  .nda-check-input:checked + .nda-check-box{
+    border-color:var(--gold);
+    background:var(--gold);
+  }
+  .nda-check-input:checked + .nda-check-box svg{
+    opacity:1;
+    transform:scale(1);
+  }
+  .nda-check-input:focus-visible + .nda-check-box{
+    box-shadow:0 0 0 3px rgba(200,169,126,0.22);
+  }
+  .nda-check-text{
+    font-size:13.5px;
+    line-height:1.6;
+    color:var(--ink-dim);
   }
 
   .form-error{
@@ -471,22 +568,22 @@
     <p class="sub">Trabaja en proyectos internacionales de bodas y eventos sociales con flujo organizado, briefs claros y pagos puntuales en USD, sin perder tiempo buscando clientes ni negociando revisiones interminables.</p>
 
     <div class="card">
-      <form class="form" id="talentForm">
+      <form class="form" id="talentForm" novalidate>
         <div class="grid-2">
           <div class="field">
             <label for="fullName">Nombre completo *</label>
             <input type="text" id="fullName" name="full_name" required>
           </div>
           <div class="field">
-            <label for="countryTz">País y zona horaria *</label>
-            <input type="text" id="countryTz" name="country_timezone" required placeholder="Ej: Argentina (GMT-3)">
+            <label for="countryCity">País y ciudad / estado *</label>
+            <input type="text" id="countryCity" name="pais_ciudad" required placeholder="Ej: México, CDMX · Argentina, Salta · España, Madrid">
           </div>
         </div>
 
         <div class="grid-2">
           <div class="field">
-            <label for="contactDetail">WhatsApp / Email de contacto *</label>
-            <input type="text" id="contactDetail" name="contact_detail" required placeholder="Ej: +54 9 11... o correo@dominio.com">
+            <label for="contactDetail">WhatsApp o email de contacto *</label>
+            <input type="text" id="contactDetail" name="contact_detail" required placeholder="Ej: +54 9 11... o correo@estudio.com">
           </div>
           <div class="field">
             <label>Años de experiencia editando bodas/eventos *</label>
@@ -517,8 +614,11 @@
         </div>
 
         <div class="field portfolio-box">
-          <label>Portafolio y Valoración de Tarifa *</label>
+          <label>Portafolio y valoración de tarifa *</label>
           <p class="field-hint">Comparte entre 2 y 5 enlaces a tus mejores trabajos (Vimeo, Frame.io, YouTube o Drive) e indica al lado qué tarifa en USD consideras justa por el trabajo que implicó editar cada pieza específica.</p>
+          <div class="nda-notice">
+            <strong>Importante:</strong> comparte únicamente piezas de tu autoría que no estén restringidas por acuerdos de confidencialidad (NDA) con otras productoras.
+          </div>
           <div class="portfolio-rows" id="portfolioRows"></div>
           <div>
             <button type="button" class="add-row-btn" id="addProjectBtn">+ Agregar otro proyecto</button>
@@ -529,6 +629,16 @@
           <label for="availability">Disponibilidad semanal estimada y notas adicionales</label>
           <textarea id="availability" name="availability_notes" placeholder="Ej: 25 horas semanales · experiencia con color en S-Log3 / C-Log · equipo propio"></textarea>
         </div>
+
+        <label class="nda-check-wrap" id="ndaCheckWrap" for="ndaDeclaration">
+          <input type="checkbox" class="nda-check-input" id="ndaDeclaration" name="declaracion_nda" value="Confirmado" required>
+          <span class="nda-check-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+          <span class="nda-check-text">Confirmo que los proyectos enviados son de mi autoría, que no están sujetos a acuerdos de confidencialidad (NDA) vigentes y autorizo a Zomnia Studios a mostrar fragmentos únicamente en sesiones privadas de evaluación con potenciales productoras.</span>
+        </label>
 
         <p class="form-error" id="talentError"></p>
 
@@ -559,6 +669,8 @@
       const rowsContainer = document.getElementById('portfolioRows');
       const addBtn = document.getElementById('addProjectBtn');
       const softwarePills = document.querySelectorAll('#softwareGroup .soft-pill');
+      const ndaCheckbox = document.getElementById('ndaDeclaration');
+      const ndaCheckWrap = document.getElementById('ndaCheckWrap');
       const submitBtn = document.getElementById('talentSubmitBtn');
       const submitLabel = document.getElementById('talentSubmitLabel');
       const errorBox = document.getElementById('talentError');
@@ -644,98 +756,161 @@
         });
       });
 
+      ndaCheckbox.addEventListener('change', () => {
+        if(ndaCheckbox.checked){
+          ndaCheckWrap.classList.remove('is-invalid');
+          errorBox.classList.remove('visible');
+        }
+      });
+
       function updateRowControls(){
-        const rows = rowsContainer.querySelectorAll('.project-row');
-        addBtn.disabled = rows.length >= MAX_ROWS;
-        rows.forEach((row, idx) => {
-          const removeBtn = row.querySelector('.remove-row');
+        const cards = rowsContainer.querySelectorAll('.project-card');
+        addBtn.disabled = cards.length >= MAX_ROWS;
+        cards.forEach((card, idx) => {
+          const badge = card.querySelector('.project-badge');
+          if(badge){ badge.textContent = `Proyecto 0${idx + 1}`; }
+          const removeBtn = card.querySelector('.remove-row');
           if(removeBtn){
             removeBtn.style.display = idx >= MIN_ROWS ? 'inline-block' : 'none';
           }
         });
       }
 
-      function createProjectRow(){
-        const row = document.createElement('div');
-        row.className = 'project-row';
-        row.innerHTML = `
-          <div class="project-col">
-            <span>Tipo de pieza</span>
-            <input type="text" class="proj-type" placeholder="Ej: Teaser 60s / Highlight 5 min">
+      function createProjectCard(){
+        const card = document.createElement('div');
+        card.className = 'project-card';
+        card.innerHTML = `
+          <div class="project-card-head">
+            <span class="project-badge">Proyecto</span>
+            <button type="button" class="remove-row" aria-label="Eliminar proyecto">Eliminar</button>
           </div>
-          <div class="project-col">
-            <span>URL del proyecto *</span>
-            <input type="url" class="proj-url" required placeholder="https://vimeo.com/...">
+          <div class="project-grid">
+            <div class="project-col">
+              <span>Tipo de pieza *</span>
+              <input type="text" class="proj-type" required placeholder="Ej: Teaser 60s, Highlight 5 min, Película">
+            </div>
+            <div class="project-col">
+              <span>URL del proyecto *</span>
+              <input type="url" class="proj-url" required placeholder="https://vimeo.com/... o Frame.io / Drive">
+            </div>
+            <div class="project-col">
+              <span>Tarifa estimada (USD) *</span>
+              <input type="text" class="proj-rate" required placeholder="Ej: $250 USD">
+            </div>
+            <div class="project-col">
+              <span>Tiempo real de entrega y producción *</span>
+              <input type="text" class="proj-time" name="tiempo_entrega[]" required placeholder="Ej: 4 días hábiles (aprox. 12 h de edición)">
+            </div>
           </div>
-          <div class="project-col">
-            <span>Tarifa estimada (USD) *</span>
-            <input type="text" class="proj-rate" required placeholder="Ej: $180 USD">
-          </div>
-          <button type="button" class="remove-row" aria-label="Quitar proyecto">✕</button>
         `;
 
-        row.querySelector('.remove-row').addEventListener('click', () => {
-          if(rowsContainer.querySelectorAll('.project-row').length > MIN_ROWS){
-            row.remove();
+        card.querySelector('.remove-row').addEventListener('click', () => {
+          if(rowsContainer.querySelectorAll('.project-card').length > MIN_ROWS){
+            card.remove();
             updateRowControls();
           }
         });
 
-        rowsContainer.appendChild(row);
+        rowsContainer.appendChild(card);
         updateRowControls();
       }
 
-      for(let i = 0; i < MIN_ROWS; i++){ createProjectRow(); }
+      for(let i = 0; i < MIN_ROWS; i++){ createProjectCard(); }
 
       addBtn.addEventListener('click', () => {
-        if(rowsContainer.querySelectorAll('.project-row').length < MAX_ROWS){
-          createProjectRow();
+        if(rowsContainer.querySelectorAll('.project-card').length < MAX_ROWS){
+          createProjectCard();
         }
       });
+
+      function showError(msg, focusEl){
+        errorBox.textContent = msg;
+        errorBox.classList.add('visible');
+        if(focusEl && typeof focusEl.focus === 'function'){ focusEl.focus(); }
+      }
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         errorBox.textContent = '';
         errorBox.classList.remove('visible');
 
+        const fullNameEl = document.getElementById('fullName');
+        const countryCityEl = document.getElementById('countryCity');
+        const contactDetailEl = document.getElementById('contactDetail');
+
+        if(!fullNameEl.value.trim()){
+          return showError('Ingresa tu nombre completo.', fullNameEl);
+        }
+        if(!countryCityEl.value.trim()){
+          return showError('Ingresa tu país y ciudad o estado.', countryCityEl);
+        }
+        if(!contactDetailEl.value.trim()){
+          return showError('Ingresa tu WhatsApp o email de contacto.', contactDetailEl);
+        }
         if(!expInput.value){
           expTrigger.classList.add('is-invalid');
-          errorBox.textContent = 'Selecciona tus años de experiencia editando bodas/eventos.';
-          errorBox.classList.add('visible');
-          expTrigger.focus();
-          return;
+          return showError('Selecciona tus años de experiencia editando bodas/eventos.', expTrigger);
         }
 
         const selectedSoftware = Array.from(document.querySelectorAll('#softwareGroup input[type="checkbox"]:checked'))
           .map(cb => cb.value);
 
         if(selectedSoftware.length === 0){
-          errorBox.textContent = 'Selecciona al menos un software principal.';
-          errorBox.classList.add('visible');
-          return;
+          return showError('Selecciona al menos un software principal.');
         }
 
-        const fullName = document.getElementById('fullName').value.trim();
-        const projects = Array.from(rowsContainer.querySelectorAll('.project-row')).map((row, idx) => ({
-          pieza: idx + 1,
-          tipo: row.querySelector('.proj-type').value.trim() || 'No especificado',
-          url: row.querySelector('.proj-url').value.trim(),
-          tarifa_usd: row.querySelector('.proj-rate').value.trim()
-        }));
+        const projectCards = Array.from(rowsContainer.querySelectorAll('.project-card'));
+        const projects = [];
+        for(let i = 0; i < projectCards.length; i++){
+          const c = projectCards[i];
+          const typeEl = c.querySelector('.proj-type');
+          const urlEl = c.querySelector('.proj-url');
+          const rateEl = c.querySelector('.proj-rate');
+          const timeEl = c.querySelector('.proj-time');
 
+          if(!typeEl.value.trim()){
+            return showError(`Completa el tipo de pieza en el Proyecto 0${i + 1}.`, typeEl);
+          }
+          if(!urlEl.value.trim() || !urlEl.checkValidity()){
+            return showError(`Ingresa una URL válida en el Proyecto 0${i + 1}.`, urlEl);
+          }
+          if(!rateEl.value.trim()){
+            return showError(`Indica tu tarifa estimada en USD en el Proyecto 0${i + 1}.`, rateEl);
+          }
+          if(!timeEl.value.trim()){
+            return showError(`Indica el tiempo real de entrega y producción en el Proyecto 0${i + 1}.`, timeEl);
+          }
+
+          projects.push({
+            pieza: i + 1,
+            tipo: typeEl.value.trim(),
+            url: urlEl.value.trim(),
+            tarifa_usd: rateEl.value.trim(),
+            tiempo_entrega: timeEl.value.trim()
+          });
+        }
+
+        if(!ndaCheckbox.checked){
+          ndaCheckWrap.classList.add('is-invalid');
+          return showError('Debes confirmar la declaración de autoría y ausencia de NDA para enviar tu postulación.', ndaCheckbox);
+        }
+
+        const fullName = fullNameEl.value.trim();
         const payload = {
           _subject: `Postulación Editor Zomnia — ${fullName}`,
           tipo: "editor_application",
           "Nombre completo": fullName,
-          "País y zona horaria": document.getElementById('countryTz').value.trim(),
-          "Contacto directo": document.getElementById('contactDetail').value.trim(),
+          pais_ciudad: countryCityEl.value.trim(),
+          "Contacto directo": contactDetailEl.value.trim(),
           "Software principal": selectedSoftware.join(', '),
           "Experiencia en bodas/eventos": expInput.value,
+          "tiempo_entrega[]": projects.map(p => p.tiempo_entrega),
+          declaracion_nda: "Confirmado — autoría propia y libre de NDA",
           "Disponibilidad y notas": document.getElementById('availability').value.trim()
         };
 
         projects.forEach(p => {
-          payload[`Proyecto ${p.pieza}`] = `[${p.tipo}] ${p.url} — Tarifa justa: ${p.tarifa_usd}`;
+          payload[`Proyecto 0${p.pieza}`] = `[${p.tipo}] ${p.url} — Tarifa: ${p.tarifa_usd} — Tiempo real: ${p.tiempo_entrega}`;
         });
 
         submitBtn.disabled = true;
@@ -758,8 +933,7 @@
         } catch(err){
           submitBtn.disabled = false;
           submitLabel.textContent = 'Enviar Postulación';
-          errorBox.textContent = 'No pudimos enviar tu postulación. Intenta nuevamente en unos segundos.';
-          errorBox.classList.add('visible');
+          showError('No pudimos enviar tu postulación. Intenta nuevamente en unos segundos.');
         }
       });
     })();
