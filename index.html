@@ -1195,6 +1195,300 @@
     }
   }
 
+.hero-meta .label{
+    max-width:24ch;
+    line-height:1.45;
+  }
+
+  /* ---------- Suite Private Zomnia ---------- */
+  .suite{
+    border-top:1px solid var(--hairline);
+  }
+  .suite-head{
+    max-width:68ch;
+    margin-bottom:56px;
+  }
+  .suite-head h2{
+    font-size:clamp(1.8rem, 3vw, 2.6rem);
+    line-height:1.15;
+    letter-spacing:-0.02em;
+    font-weight:700;
+    margin:0 0 20px;
+  }
+  .suite-head p{
+    font-size:16px;
+    line-height:1.8;
+    color:var(--ink-dim);
+    margin:0;
+  }
+  .suite-layout{
+    display:grid;
+    grid-template-columns:1.15fr 1fr;
+    gap:36px;
+    align-items:stretch;
+  }
+  @media (max-width:920px){
+    .suite-layout{ grid-template-columns:1fr; }
+  }
+  .suite-frame{
+    position:relative;
+    background:var(--bg-1);
+    border:1px solid var(--hairline);
+    border-radius:var(--radius);
+    overflow:hidden;
+    min-height:320px;
+    display:flex;
+    flex-direction:column;
+  }
+  .suite-frame-bar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px 16px;
+    border-bottom:1px solid var(--hairline-soft);
+    background:var(--bg-0);
+    font-family:'JetBrains Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.1em;
+    color:var(--ink-mute);
+  }
+  .suite-dots{
+    display:flex;
+    gap:6px;
+  }
+  .suite-dots span{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--hairline);
+  }
+  .suite-dots span:first-child{ background:var(--gold-dim); }
+  .suite-media{
+    position:relative;
+    flex:1;
+    min-height:280px;
+    background:radial-gradient(circle at top right, rgba(185,154,99,0.08), transparent 60%), var(--bg-1);
+  }
+  .suite-media img{
+    position:relative;
+    z-index:2;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .suite-fallback{
+    position:absolute;
+    inset:0;
+    z-index:1;
+    padding:26px 24px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .suite-mock-row{
+    border:1px solid var(--hairline);
+    background:rgba(10,10,10,0.72);
+    padding:14px 16px;
+    border-radius:var(--radius);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .suite-mock-name{
+    font-size:13px;
+    font-weight:500;
+    color:var(--ink);
+  }
+  .suite-mock-sub{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10px;
+    color:var(--ink-mute);
+    margin-top:4px;
+    letter-spacing:0.06em;
+  }
+  .suite-mock-pill{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.08em;
+    color:var(--gold);
+    border:1px solid var(--gold-dim);
+    padding:4px 8px;
+    border-radius:var(--radius);
+    white-space:nowrap;
+  }
+  .suite-mock-pill.ok{
+    color:var(--emerald);
+    border-color:rgba(95,138,118,0.45);
+  }
+  .suite-benefits{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:1px;
+    background:var(--hairline);
+    border:1px solid var(--hairline);
+  }
+  .suite-item{
+    background:var(--bg-0);
+    padding:22px 24px;
+  }
+  .suite-item .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.12em;
+    color:var(--gold);
+    margin-bottom:8px;
+    display:block;
+  }
+  .suite-item h3{
+    margin:0 0 6px;
+    font-size:15.5px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .suite-item p{
+    margin:0;
+    font-size:13.5px;
+    line-height:1.65;
+    color:var(--ink-dim);
+  }
+
+  /* ---------- Partnership Tiers (Modelos de Alianza) ---------- */
+  .tiers{
+    border-top:1px solid var(--hairline);
+  }
+  .tiers-head{
+    max-width:66ch;
+    margin-bottom:64px;
+  }
+  .tiers-head h2{
+    font-size:clamp(1.8rem, 3vw, 2.6rem);
+    line-height:1.15;
+    letter-spacing:-0.02em;
+    font-weight:700;
+    margin:0 0 18px;
+  }
+  .tiers-head p{
+    font-size:16px;
+    line-height:1.75;
+    color:var(--ink-dim);
+    margin:0;
+  }
+  .tier-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:18px;
+    align-items:stretch;
+  }
+  @media (max-width:920px){
+    .tier-grid{ grid-template-columns:1fr; }
+  }
+  .tier-card{
+    background:var(--bg-1);
+    border:1px solid var(--hairline);
+    border-radius:var(--radius);
+    padding:34px 28px 30px;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+  }
+  .tier-card.featured{
+    border-color:var(--gold-dim);
+    background:linear-gradient(180deg, rgba(185,154,99,0.06) 0%, var(--bg-1) 45%);
+  }
+  .tier-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .tier-level{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-mute);
+  }
+  .tier-badge{
+    font-family:'JetBrains Mono', monospace;
+    font-size:9.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    border:1px solid var(--gold-dim);
+    background:rgba(185,154,99,0.1);
+    padding:4px 8px;
+    border-radius:var(--radius);
+  }
+  .tier-card h3{
+    margin:0 0 10px;
+    font-size:22px;
+    font-weight:700;
+    letter-spacing:-0.015em;
+    color:var(--ink);
+  }
+  .tier-ideal{
+    font-size:14px;
+    line-height:1.65;
+    color:var(--ink-dim);
+    margin:0 0 22px;
+    padding-bottom:20px;
+    border-bottom:1px solid var(--hairline-soft);
+  }
+  .tier-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .tier-list li{
+    position:relative;
+    padding-left:18px;
+    font-size:13.5px;
+    line-height:1.6;
+    color:var(--ink-dim);
+  }
+  .tier-list li::before{
+    content:'';
+    position:absolute;
+    left:0;
+    top:8px;
+    width:6px;
+    height:1px;
+    background:var(--gold);
+  }
+  .tiers-foot{
+    margin-top:40px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .btn-outline{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 26px;
+    background:transparent;
+    color:var(--ink);
+    border:1px solid var(--hairline);
+    border-radius:var(--radius);
+    font-family:'Inter', sans-serif;
+    font-size:13.5px;
+    font-weight:500;
+    cursor:pointer;
+    transition:border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+  }
+  .btn-outline:hover{
+    border-color:var(--gold);
+    color:var(--gold);
+    background:rgba(185,154,99,0.06);
+  }
+
   /* fade-in on scroll */
   .fade-up{
     opacity:0;
@@ -1226,9 +1520,9 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="eyebrow" data-i18n="hero.eyebrow">POSTPRODUCCIÓN WHITE LABEL PARA PRODUCTORAS HIGH-TICKET</div>
-    <h1 data-i18n-html="hero.h1">Escalamos productoras de bodas de lujo.<br>Tú filmas. <em>Nosotros nos encargamos del resto.</em></h1>
-    <p class="sub" data-i18n="hero.sub">Zomnia Studios es el equipo de edición invisible detrás de las productoras high-ticket más exigentes. Etalonaje, diseño sonoro y montaje, entregados bajo tu marca, con tu firma — nunca con la nuestra.</p>
+    <div class="eyebrow" data-i18n="hero.eyebrow">POSTPRODUCCIÓN WHITE LABEL PARA PRODUCTORAS DE EVENTOS</div>
+    <h1 data-i18n-html="hero.h1">Escalamos productoras de bodas y eventos sociales.<br>Tú filmas. <em>Nosotros protegemos tu entrega.</em></h1>
+    <p class="sub" data-i18n="hero.sub">Zomnia Studios es tu departamento de postproducción invisible. Montaje, color y diseño sonoro bajo tu firma, con dirección de calidad, plazos por escrito y confidencialidad absoluta.</p>
     <div class="cta-row">
       <button type="button" class="btn" data-modal-open><span data-i18n="hero.cta">Agendar Diagnóstico de Flujo</span> <span class="btn-arrow">→</span></button>
       <span class="cta-note mono" data-i18n="hero.note">15 MIN · NDA INCLUIDO · CUPOS LIMITADOS</span>
@@ -1237,7 +1531,7 @@
     <div class="hero-meta">
       <div>
         <div class="num" data-i18n="hero.stat1.num">5–7 DÍAS</div>
-        <div class="label" data-i18n="hero.stat1">ENTREGA DE PRIMER CORTE</div>
+        <div class="label" data-i18n="hero.stat1">PRIMER CORTE PRIORITARIO (10–14 DÍAS ESTÁNDAR)</div>
       </div>
       <div>
         <div class="num">100%</div>
@@ -1245,7 +1539,7 @@
       </div>
       <div>
         <div class="num">B2B</div>
-        <div class="label" data-i18n="hero.stat3">Facturación corporativa</div>
+        <div class="label" data-i18n="hero.stat3">FACTURACIÓN INTERNACIONAL</div>
       </div>
       <div>
         <div class="num">0</div>
@@ -1277,7 +1571,7 @@
         </div>
         <div class="pledge">
           <span class="tag mono" data-i18n="pledge4.tag">GARANTÍA 04</span>
-          <p data-i18n="pledge4.p">Prueba sin riesgo: si nuestro primer corte de calibración no alcanza el estándar pactado por escrito, no se factura.</p>
+          <p data-i18n="pledge4.p">Calibración sin ataduras: iniciamos con un proyecto piloto a tarifa preferencial para replicar tu estilo exacto. Si decidimos avanzar como socios, el 100% de la calibración se bonifica en tu primer mes.</p>
         </div>
       </div>
     </div>
@@ -1331,7 +1625,133 @@
     <div class="grid-portfolio" id="portfolioGrid"></div>
 
     <div class="evidence-foot">
-      <p class="cta-note mono" data-i18n="evid.foot">MUESTRAS AUTORIZADAS. EL RESTO DE NUESTRO PORTAFOLIO PERMANECE ESTRICTAMENTE PRIVADO.</p>
+      <p class="cta-note mono" data-i18n="evid.foot">MUESTRAS DE REFERENCIA AUTORIZADAS. LOS CORTES COMPLETOS DE CLIENTES PERMANECEN PROTEGIDOS BAJO NDA.</p>
+    </div>
+  </section>
+
+  <!-- SUITE PRIVATE ZOMNIA -->
+  <section class="suite" id="suite">
+    <div class="suite-head">
+      <div class="eyebrow" data-i18n="suite.eyebrow">INFRAESTRUCTURA PROPIA · SUITE PRIVATE ZOMNIA</div>
+      <h2 class="fade-up" data-i18n="suite.h2">Tu postproducción, sin perseguir a nadie por WhatsApp.</h2>
+      <p class="fade-up" data-i18n="suite.p">Cada productora socia recibe acceso a nuestra Suite Privada: nos envías tus enlaces de material bruto una vez al mes y visualizas en tiempo real el estado exacto de cada boda o evento, desde la ingesta hasta el control de calidad final.</p>
+    </div>
+
+    <div class="suite-layout">
+      <div class="suite-frame fade-up">
+        <div class="suite-frame-bar">
+          <div class="suite-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span>SUITE PRIVATE // LIVE PIPELINE</span>
+        </div>
+        <div class="suite-media">
+          <div class="suite-fallback" aria-hidden="true">
+            <div class="suite-mock-row">
+              <div>
+                <div class="suite-mock-name">Palacio del Sol — Highlight 5 min</div>
+                <div class="suite-mock-sub">INGESTA 100% · COLOR &amp; MIX · QC INTERNO</div>
+              </div>
+              <span class="suite-mock-pill ok">FRAME.IO QC · 92%</span>
+            </div>
+            <div class="suite-mock-row">
+              <div>
+                <div class="suite-mock-name">Villa Toscana — Teaser 60s</div>
+                <div class="suite-mock-sub">PRIORIDAD PARTNER · ENTREGA EN 48 H</div>
+              </div>
+              <span class="suite-mock-pill">EN COLOR · 75%</span>
+            </div>
+            <div class="suite-mock-row">
+              <div>
+                <div class="suite-mock-name">Jasmine Gardens — Gala Film</div>
+                <div class="suite-mock-sub">MATERIAL VALIDADO · EDITOR PRINCIPAL ASIGNADO</div>
+              </div>
+              <span class="suite-mock-pill">MONTAJE · 40%</span>
+            </div>
+          </div>
+          <img src="/assets/suite-private-preview.png" alt="Suite Private Zomnia - Panel de Gestión de Proyectos" loading="lazy" onerror="this.style.display='none'">
+        </div>
+      </div>
+
+      <div class="suite-benefits fade-up">
+        <div class="suite-item">
+          <span class="tag mono">01 // VISIBILITY</span>
+          <h3 data-i18n="suite.b1.t">Seguimiento en tiempo real</h3>
+          <p data-i18n="suite.b1.p">Visualiza el avance porcentual de cada proyecto y su fecha exacta de entrega.</p>
+        </div>
+        <div class="suite-item">
+          <span class="tag mono">02 // DOUBLE QC</span>
+          <h3 data-i18n="suite.b2.t">Doble filtro de calidad (QC)</h3>
+          <p data-i18n="suite.b2.p">Ningún corte llega a tus manos sin pasar primero por revisión de dirección interna en Frame.io.</p>
+        </div>
+        <div class="suite-item">
+          <span class="tag mono">03 // ZERO FRICTION</span>
+          <h3 data-i18n="suite.b3.t">Cero fricción operativa</h3>
+          <p data-i18n="suite.b3.p">Centraliza enlaces, notas de estilo, agenda de entregas y aprobaciones en un único lugar.</p>
+        </div>
+        <div class="suite-item">
+          <span class="tag mono">04 // WHITE LABEL</span>
+          <h3 data-i18n="suite.b4.t">Blindaje de marca blanca</h3>
+          <p data-i18n="suite.b4.p">Separación estricta entre edición base e integración final de tus logos e intros.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELOS DE ALIANZA -->
+  <section class="tiers" id="alianza">
+    <div class="tiers-head">
+      <div class="eyebrow" data-i18n="tiers.eyebrow">ESTRUCTURA DE COLABORACIÓN</div>
+      <h2 class="fade-up" data-i18n="tiers.h2">Diseñado para tu volumen real de eventos.</h2>
+      <p class="fade-up" data-i18n="tiers.p">Todos nuestros acuerdos incluyen confidencialidad bajo NDA y entrega 100% White Label. Las tarifas se cotizan a medida según el volumen mensual y tipo de entregables.</p>
+    </div>
+
+    <div class="tier-grid">
+      <div class="tier-card fade-up">
+        <div class="tier-top">
+          <span class="tier-level mono" data-i18n="tier1.tag">BASE</span>
+        </div>
+        <h3 data-i18n="tier1.name">On-Demand</h3>
+        <p class="tier-ideal" data-i18n="tier1.ideal">Ideal para productoras que necesitan respaldo puntual en fechas específicas.</p>
+        <ul class="tier-list">
+          <li data-i18n="tier1.l1">Entrega estándar: 10–14 días hábiles.</li>
+          <li data-i18n="tier1.l2">Control de calidad interno y 2 rondas de ajuste.</li>
+          <li data-i18n="tier1.l3">Acuerdo de confidencialidad (NDA) y marca blanca incluidos.</li>
+        </ul>
+      </div>
+
+      <div class="tier-card featured fade-up">
+        <div class="tier-top">
+          <span class="tier-level mono" data-i18n="tier2.tag">ESCALA</span>
+          <span class="tier-badge" data-i18n="tier2.badge">MÁS ELEGIDO</span>
+        </div>
+        <h3 data-i18n="tier2.name">Partner</h3>
+        <p class="tier-ideal" data-i18n="tier2.ideal">Ideal para estudios con flujo constante de 2 a 4 eventos mensuales.</p>
+        <ul class="tier-list">
+          <li data-i18n="tier2.l1">Entrega prioritaria: 5–7 días en teasers / primer corte ágil.</li>
+          <li data-i18n="tier2.l2">Acceso VIP completo a Suite Private Zomnia y revisiones en Frame.io.</li>
+          <li data-i18n="tier2.l3">Editor principal asignado para consistencia de estilo + 3 rondas de ajuste.</li>
+          <li data-i18n="tier2.l4">NDA y marca blanca total.</li>
+        </ul>
+      </div>
+
+      <div class="tier-card fade-up">
+        <div class="tier-top">
+          <span class="tier-level mono" data-i18n="tier3.tag">TEMPORADA ALTA</span>
+        </div>
+        <h3 data-i18n="tier3.name">Black</h3>
+        <p class="tier-ideal" data-i18n="tier3.ideal">Ideal para productoras de alto volumen que requieren capacidad garantizada.</p>
+        <ul class="tier-list">
+          <li data-i18n="tier3.l1">Cupos mensuales reservados exclusivamente para tu calendario.</li>
+          <li data-i18n="tier3.l2">Entrega express (72–96 h en piezas cortas) y atención prioritaria directa.</li>
+          <li data-i18n="tier3.l3">Acceso VIP completo a Suite Private Zomnia + integración blindada de branding/intros.</li>
+          <li data-i18n="tier3.l4">NDA y marca blanca total.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tiers-foot">
+      <button type="button" class="btn-outline" data-modal-open>
+        <span data-i18n="tiers.cta">Solicitar Diagnóstico de Flujo y Cotización</span> <span class="btn-arrow">→</span>
+      </button>
     </div>
   </section>
 
@@ -1351,7 +1771,7 @@
       <div class="foot-top">
         <div class="foot-brand">
           ZOMNIA <span>STUDIOS</span>
-          <span class="desc" data-i18n="foot.desc">Servicios de postproducción audiovisual bajo modalidad white label para productoras de bodas de alto valor. Entidad B2B, facturación internacional.</span>
+          <span class="desc" data-i18n="foot.desc">Servicios de postproducción audiovisual bajo modalidad white label para productoras de bodas y eventos sociales de alto valor. Operación B2B con facturación internacional.</span>
         </div>
         <div class="foot-cols">
           <div class="foot-col">
@@ -1370,7 +1790,7 @@
       </div>
       <div class="foot-bottom">
         <span data-i18n="foot.copy">© 2026 ZOMNIA STUDIOS. TODOS LOS DERECHOS RESERVADOS.</span>
-        <span class="legal-tag"><span class="legal-dot"></span><span data-i18n="foot.verified">ENTIDAD B2B VERIFICADA · FACTURACIÓN INTERNACIONAL</span></span>
+        <span class="legal-tag"><span class="legal-dot"></span><span data-i18n="foot.verified">OPERACIÓN B2B · FACTURACIÓN INTERNACIONAL (INVOICE)</span></span>
       </div>
     </div>
   </footer>
@@ -1878,12 +2298,111 @@ Object.assign(TRANSLATIONS.es, {
         "modal.desc": "Seleziona un orario per valutare il tuo carico di post-produzione, la linea visiva e la fattibilità di un montaggio di calibrazione."
       });
 
+      Object.assign(TRANSLATIONS.es, {
+        "hero.eyebrow": "POSTPRODUCCIÓN WHITE LABEL PARA PRODUCTORAS DE EVENTOS",
+        "hero.h1": "Escalamos productoras de bodas y eventos sociales.<br>Tú filmas. <em>Nosotros protegemos tu entrega.</em>",
+        "hero.sub": "Zomnia Studios es tu departamento de postproducción invisible. Montaje, color y diseño sonoro bajo tu firma, con dirección de calidad, plazos por escrito y confidencialidad absoluta.",
+        "hero.stat1.num": "5–7 DÍAS",
+        "hero.stat1": "PRIMER CORTE PRIORITARIO (10–14 DÍAS ESTÁNDAR)",
+        "hero.stat3": "FACTURACIÓN INTERNACIONAL",
+        "pledge4.p": "Calibración sin ataduras: iniciamos con un proyecto piloto a tarifa preferencial para replicar tu estilo exacto. Si decidimos avanzar como socios, el 100% de la calibración se bonifica en tu primer mes.",
+        "evid.foot": "MUESTRAS DE REFERENCIA AUTORIZADAS. LOS CORTES COMPLETOS DE CLIENTES PERMANECEN PROTEGIDOS BAJO NDA.",
+        "suite.eyebrow": "INFRAESTRUCTURA PROPIA · SUITE PRIVATE ZOMNIA",
+        "suite.h2": "Tu postproducción, sin perseguir a nadie por WhatsApp.",
+        "suite.p": "Cada productora socia recibe acceso a nuestra Suite Privada: nos envías tus enlaces de material bruto una vez al mes y visualizas en tiempo real el estado exacto de cada boda o evento, desde la ingesta hasta el control de calidad final.",
+        "suite.b1.t": "Seguimiento en tiempo real",
+        "suite.b1.p": "Visualiza el avance porcentual de cada proyecto y su fecha exacta de entrega.",
+        "suite.b2.t": "Doble filtro de calidad (QC)",
+        "suite.b2.p": "Ningún corte llega a tus manos sin pasar primero por revisión de dirección interna en Frame.io.",
+        "suite.b3.t": "Cero fricción operativa",
+        "suite.b3.p": "Centraliza enlaces, notas de estilo, agenda de entregas y aprobaciones en un único lugar.",
+        "suite.b4.t": "Blindaje de marca blanca",
+        "suite.b4.p": "Separación estricta entre edición base e integración final de tus logos e intros.",
+        "tiers.eyebrow": "ESTRUCTURA DE COLABORACIÓN",
+        "tiers.h2": "Diseñado para tu volumen real de eventos.",
+        "tiers.p": "Todos nuestros acuerdos incluyen confidencialidad bajo NDA y entrega 100% White Label. Las tarifas se cotizan a medida según el volumen mensual y tipo de entregables.",
+        "tier1.tag": "BASE",
+        "tier1.name": "On-Demand",
+        "tier1.ideal": "Ideal para productoras que necesitan respaldo puntual en fechas específicas.",
+        "tier1.l1": "Entrega estándar: 10–14 días hábiles.",
+        "tier1.l2": "Control de calidad interno y 2 rondas de ajuste.",
+        "tier1.l3": "Acuerdo de confidencialidad (NDA) y marca blanca incluidos.",
+        "tier2.tag": "ESCALA",
+        "tier2.badge": "MÁS ELEGIDO",
+        "tier2.name": "Partner",
+        "tier2.ideal": "Ideal para estudios con flujo constante de 2 a 4 eventos mensuales.",
+        "tier2.l1": "Entrega prioritaria: 5–7 días en teasers / primer corte ágil.",
+        "tier2.l2": "Acceso VIP completo a Suite Private Zomnia y revisiones en Frame.io.",
+        "tier2.l3": "Editor principal asignado para consistencia de estilo + 3 rondas de ajuste.",
+        "tier2.l4": "NDA y marca blanca total.",
+        "tier3.tag": "TEMPORADA ALTA",
+        "tier3.name": "Black",
+        "tier3.ideal": "Ideal para productoras de alto volumen que requieren capacidad garantizada.",
+        "tier3.l1": "Cupos mensuales reservados exclusivamente para tu calendario.",
+        "tier3.l2": "Entrega express (72–96 h en piezas cortas) y atención prioritaria directa.",
+        "tier3.l3": "Acceso VIP completo a Suite Private Zomnia + integración blindada de branding/intros.",
+        "tier3.l4": "NDA y marca blanca total.",
+        "tiers.cta": "Solicitar Diagnóstico de Flujo y Cotización",
+        "foot.desc": "Servicios de postproducción audiovisual bajo modalidad white label para productoras de bodas y eventos sociales de alto valor. Operación B2B con facturación internacional.",
+        "foot.verified": "OPERACIÓN B2B · FACTURACIÓN INTERNACIONAL (INVOICE)"
+      });
+
+      Object.assign(TRANSLATIONS.en, {
+        "hero.eyebrow": "WHITE-LABEL POST-PRODUCTION FOR EVENT PRODUCTION STUDIOS",
+        "hero.h1": "We scale wedding &amp; social event studios.<br>You shoot. <em>We protect your delivery.</em>",
+        "hero.sub": "Zomnia Studios is your invisible post-production department. Editing, color, and sound design under your signature—backed by quality direction, written deadlines, and strict confidentiality.",
+        "hero.stat1.num": "5–7 DAYS",
+        "hero.stat1": "PRIORITY FIRST CUT (10–14 DAYS STANDARD)",
+        "hero.stat3": "INTERNATIONAL INVOICING",
+        "pledge4.p": "Zero-lock-in calibration: we start with a preferential-rate pilot project to replicate your exact style. When we move forward as partners, 100% of the calibration fee is credited toward your first month.",
+        "evid.foot": "CLEARED REFERENCE SAMPLES ONLY. FULL CLIENT DELIVERABLES REMAIN STRICTLY PROTECTED UNDER NDA.",
+        "suite.eyebrow": "PROPRIETARY INFRASTRUCTURE · ZOMNIA PRIVATE SUITE",
+        "suite.h2": "Your post-production, without chasing anyone on WhatsApp.",
+        "suite.p": "Every partner studio gets access to our Private Suite: submit your raw footage links once a month and track the live status of every wedding or event—from media ingestion through final quality control.",
+        "suite.b1.t": "Real-time visibility",
+        "suite.b1.p": "Monitor percentage progress and exact locked delivery dates for every active project.",
+        "suite.b2.t": "Dual quality control (QC)",
+        "suite.b2.p": "No cut ever reaches your inbox without clearing internal senior direction review in Frame.io first.",
+        "suite.b3.t": "Zero operational friction",
+        "suite.b3.p": "Centralize footage links, style notes, delivery schedules, and approvals in one dedicated hub.",
+        "suite.b4.t": "White-label shielding",
+        "suite.b4.p": "Strict separation between base editorial assembly and final integration of your logos and intros.",
+        "tiers.eyebrow": "PARTNERSHIP STRUCTURE",
+        "tiers.h2": "Built around your real event volume.",
+        "tiers.p": "Every engagement includes strict NDA confidentiality and 100% White-Label delivery. Rates are custom-quoted based on monthly volume and deliverable scope.",
+        "tier1.tag": "FOUNDATION",
+        "tier1.name": "On-Demand",
+        "tier1.ideal": "Built for production houses needing dependable overflow capacity on select dates.",
+        "tier1.l1": "Standard turnaround: 10–14 business days.",
+        "tier1.l2": "Internal QC review and 2 structured revision rounds.",
+        "tier1.l3": "Non-disclosure agreement (NDA) and white-label delivery included.",
+        "tier2.tag": "SCALE",
+        "tier2.badge": "MOST SELECTED",
+        "tier2.name": "Partner",
+        "tier2.ideal": "Built for studios running a steady slate of 2–4 events per month.",
+        "tier2.l1": "Priority turnaround: 5–7 days on teasers and agile first cuts.",
+        "tier2.l2": "Full VIP access to Zomnia Private Suite and Frame.io review threads.",
+        "tier2.l3": "Dedicated lead editor for style consistency + 3 revision rounds.",
+        "tier2.l4": "Total NDA and complete white-label execution.",
+        "tier3.tag": "PEAK SEASON",
+        "tier3.name": "Black",
+        "tier3.ideal": "Built for high-volume studios requiring guaranteed monthly editing capacity.",
+        "tier3.l1": "Dedicated monthly production slots reserved exclusively for your calendar.",
+        "tier3.l2": "Express turnaround (72–96h on short-form pieces) with direct priority support.",
+        "tier3.l3": "Full VIP access to Zomnia Private Suite + shielded branding and intro integration.",
+        "tier3.l4": "Total NDA and complete white-label execution.",
+        "tiers.cta": "Request Workflow Diagnostic & Custom Quote",
+        "foot.desc": "White-label audiovisual post-production services for high-value wedding and social event studios. B2B operations with international invoicing.",
+        "foot.verified": "B2B OPERATIONS · INTERNATIONAL INVOICING"
+      });
+
 const PORTFOLIO_REELS = [
         {
           id: "boda-palacio-del-sol",
           titleEs: "Wedding Teaser · 60s Cut",
           titleEn: "Wedding Teaser · 60s Cut",
-          duration: "00:59 · 1080P DELIVER",
+          durationEs: "00:59 · COLOR, RITMO & SONIDO",
+          durationEn: "00:59 · COLOR, PACING & SOUND",
           videoUrl: "https://pub-7a14b35fced0410abb555bb0004059fd.r2.dev/Wedding%20-%20Highlight.mp4",
           thumbnailUrl: "https://pub-7a14b35fced0410abb555bb0004059fd.r2.dev/miniatura-wedding.jpg"
         },
@@ -1891,7 +2410,8 @@ const PORTFOLIO_REELS = [
           id: "xv-gala-edition",
           titleEs: "Quinceañera Highlight · Editorial",
           titleEn: "Quinceañera Highlight · Editorial",
-          duration: "01:09 · 1080P DELIVER",
+          durationEs: "01:09 · MONTAJE EDITORIAL",
+          durationEn: "01:09 · EDITORIAL CUT",
           videoUrl: "https://pub-7a14b35fced0410abb555bb0004059fd.r2.dev/Sweet%20XV%20-%20Highlight.mp4",
           thumbnailUrl: "https://pub-7a14b35fced0410abb555bb0004059fd.r2.dev/miniatura-xv.jpg"
         },
@@ -1899,7 +2419,8 @@ const PORTFOLIO_REELS = [
           id: "xv-jasmine-gardens",
           titleEs: "Quinceañera Teaser · 60s Cut",
           titleEn: "Quinceañera Teaser · 60s Cut",
-          duration: "00:59 · 1080P DELIVER",
+          durationEs: "00:59 · CORTE DE IMPACTO",
+          durationEn: "00:59 · HIGH-IMPACT CUT",
           videoUrl: "https://pub-7a14b35fced0410abb555bb0004059fd.r2.dev/Sweet%20XV%20-%20Highlight%202.mp4",
           thumbnailUrl: "https://pub-7a14b35fced0410abb555bb0004059fd.r2.dev/miniatura-xv2.jpg"
         }
@@ -1910,11 +2431,12 @@ const PORTFOLIO_REELS = [
         if(!grid) return;
         grid.innerHTML = PORTFOLIO_REELS.map((item, idx) => {
           const title = lang === 'en' ? item.titleEn : item.titleEs;
+          const duration = lang === 'en' ? (item.durationEn || item.duration || '') : (item.durationEs || item.duration || '');
           return `
             <div class="reel fade-up in" role="button" tabindex="0" data-reel-index="${idx}">
               <img class="thumb" src="${item.thumbnailUrl}" alt="${title}" loading="lazy" onerror="this.style.opacity='0'">
               <div class="play"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4L20 12L6 20V4Z" fill="#ece8e0"/></svg></div>
-              <div class="meta"><span class="title">${title}</span>${item.duration}</div>
+              <div class="meta"><span class="title">${title}</span>${duration}</div>
             </div>
           `;
         }).join('');
@@ -1926,7 +2448,8 @@ const PORTFOLIO_REELS = [
             if(item && typeof window.openVideoModal === 'function'){
               const activeLang = document.documentElement.lang === 'en' ? 'en' : 'es';
               const title = activeLang === 'en' ? item.titleEn : item.titleEs;
-              window.openVideoModal(item.videoUrl, item.thumbnailUrl, title, item.duration);
+              const duration = activeLang === 'en' ? (item.durationEn || item.duration || '') : (item.durationEs || item.duration || '');
+              window.openVideoModal(item.videoUrl, item.thumbnailUrl, title, duration);
             }
           };
           card.addEventListener('click', triggerPlay);
