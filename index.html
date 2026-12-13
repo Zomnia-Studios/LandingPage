@@ -1239,98 +1239,79 @@
   @media (max-width:920px){
     .suite-layout{ grid-template-columns:1fr; }
   }
-  .suite-frame{
-    position:relative;
-    background:var(--bg-1);
-    border:1px solid var(--hairline);
-    border-radius:var(--radius-lg);
-    overflow:hidden;
-    min-height:320px;
+  .suite-viewer{
     display:flex;
     flex-direction:column;
+    gap:14px;
   }
-  .suite-frame-bar{
+  .suite-tabs{
     display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:12px 16px;
-    border-bottom:1px solid var(--hairline-soft);
-    background:var(--bg-0);
-    font-family:'JetBrains Mono', monospace;
-    font-size:10px;
-    letter-spacing:0.1em;
-    color:var(--ink-mute);
+    flex-wrap:wrap;
+    gap:8px;
   }
-  .suite-dots{
-    display:flex;
-    gap:6px;
+  .suite-tab{
+    background:var(--bg-1);
+    border:1px solid var(--hairline);
+    border-radius:999px;
+    padding:8px 15px;
+    font-family:'Inter', sans-serif;
+    font-size:12.5px;
+    font-weight:500;
+    color:var(--ink-dim);
+    cursor:pointer;
+    transition:border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
   }
-  .suite-dots span{
-    width:7px;
-    height:7px;
-    border-radius:50%;
-    background:var(--hairline);
+  .suite-tab:hover{
+    border-color:rgba(200,169,126,0.4);
+    color:var(--ink);
   }
-  .suite-dots span:first-child{ background:var(--gold-dim); }
-  .suite-media{
+  .suite-tab.active{
+    border-color:rgba(200,169,126,0.55);
+    background:rgba(200,169,126,0.12);
+    color:var(--gold);
+  }
+  .suite-frame{
     position:relative;
     flex:1;
-    min-height:280px;
-    background:radial-gradient(circle at top right, rgba(185,154,99,0.08), transparent 60%), var(--bg-1);
+    background:var(--bg-1);
+    border:1px solid rgba(255,255,255,0.10);
+    border-radius:14px;
+    overflow:hidden;
+    min-height:330px;
+    box-shadow:0 24px 60px rgba(0,0,0,0.45);
+    display:flex;
+    align-items:center;
+    justify-content:center;
   }
-  .suite-media img{
-    position:relative;
-    z-index:2;
+  .suite-frame img{
     width:100%;
     height:100%;
     object-fit:cover;
     display:block;
   }
-  .suite-fallback{
-    position:absolute;
-    inset:0;
-    z-index:1;
-    padding:26px 24px;
-    display:flex;
+  .suite-empty{
+    display:none;
     flex-direction:column;
-    justify-content:space-between;
-    gap:16px;
-  }
-  .suite-mock-row{
-    border:1px solid var(--hairline);
-    background:rgba(10,10,10,0.72);
-    padding:14px 16px;
-    border-radius:var(--radius);
-    display:flex;
     align-items:center;
-    justify-content:space-between;
+    justify-content:center;
     gap:12px;
-  }
-  .suite-mock-name{
-    font-size:13px;
-    font-weight:500;
-    color:var(--ink);
-  }
-  .suite-mock-sub{
-    font-family:'JetBrains Mono', monospace;
-    font-size:10px;
+    padding:40px 24px;
+    text-align:center;
     color:var(--ink-mute);
-    margin-top:4px;
-    letter-spacing:0.06em;
   }
-  .suite-mock-pill{
-    font-family:'JetBrains Mono', monospace;
-    font-size:10px;
-    letter-spacing:0.08em;
+  .suite-empty.visible{
+    display:flex;
+  }
+  .suite-empty svg{
+    width:28px;
+    height:28px;
     color:var(--gold);
-    border:1px solid var(--gold-dim);
-    padding:4px 8px;
-    border-radius:var(--radius);
-    white-space:nowrap;
+    opacity:0.75;
   }
-  .suite-mock-pill.ok{
-    color:var(--emerald);
-    border-color:rgba(95,138,118,0.45);
+  .suite-empty span{
+    font-family:'Inter', sans-serif;
+    font-size:13px;
+    color:var(--ink-dim);
   }
   .suite-benefits{
     display:grid;
@@ -1425,15 +1406,15 @@
     color:var(--ink-mute);
   }
   .tier-badge{
-    font-family:'JetBrains Mono', monospace;
-    font-size:9.5px;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
+    font-family:'Inter', sans-serif;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.02em;
     color:var(--gold);
-    border:1px solid var(--gold-dim);
-    background:rgba(185,154,99,0.1);
-    padding:4px 8px;
-    border-radius:var(--radius);
+    border:1px solid rgba(200,169,126,0.45);
+    background:rgba(200,169,126,0.12);
+    padding:4px 12px;
+    border-radius:999px;
   }
   .tier-card h3{
     margin:0 0 10px;
@@ -1566,7 +1547,7 @@
   <section class="philosophy">
     <h2 class="fade-up" data-i18n-html="phil.h2">Tu prestigio, <span class="accent">blindado.</span></h2>
     <div class="philosophy-body fade-up">
-      <p data-i18n="phil.p1">No trabajamos como un proveedor más de tu lista. Operamos como un socio cuyo éxito está atado, de forma directa, al tuyo. No cobramos por entregar un archivo: cobramos por proteger una relación que a ti te tomó años construir.</p>
+      <p data-i18n="phil.p1">No trabajamos como un editor freelance más de tu lista. Operamos como una extensión invisible de tu estudio: no cobramos por entregar un archivo, sino por sostener el estándar creativo que esperan tus clientes en cada evento.</p>
       <div class="pull-quote" data-i18n="phil.quote">"Tu reputación es nuestro único modelo de negocio. Nuestro éxito es una consecuencia directa del tuyo. Si tu cliente no se emociona hasta las lágrimas, tú arriesgas tu prestigio y nosotros perdemos un socio. Estamos aquí para cuidar la marca que te tomó años construir."</div>
       <p data-i18n="phil.p2">Por eso nuestra calidad es innegociable, y por eso no aceptamos cualquier productora: preferimos trabajar con pocos socios de alto nivel, en una relación de largo plazo, antes que con muchos clientes de paso.</p>
 
@@ -1652,36 +1633,23 @@
     </div>
 
     <div class="suite-layout">
-      <div class="suite-frame fade-up">
-        <div class="suite-frame-bar">
-          <div class="suite-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-          <span>SUITE PRIVATE // LIVE PIPELINE</span>
+      <div class="suite-viewer fade-up">
+        <div class="suite-tabs" id="suiteTabs" role="tablist" aria-label="Vistas de Suite Private Zomnia">
+          <button type="button" class="suite-tab active" role="tab" aria-selected="true" data-suite-src="assets/suite-proyectos.png" data-i18n="suite.tab1">Panel de Proyectos</button>
+          <button type="button" class="suite-tab" role="tab" aria-selected="false" data-suite-src="assets/suite-seguimiento.png" data-i18n="suite.tab2">Seguimiento en Vivo</button>
+          <button type="button" class="suite-tab" role="tab" aria-selected="false" data-suite-src="assets/suite-agenda.png" data-i18n="suite.tab3">Agenda de Entregas</button>
         </div>
-        <div class="suite-media">
-          <div class="suite-fallback" aria-hidden="true">
-            <div class="suite-mock-row">
-              <div>
-                <div class="suite-mock-name">Palacio del Sol — Highlight 5 min</div>
-                <div class="suite-mock-sub">INGESTA 100% · COLOR &amp; MIX · QC INTERNO</div>
-              </div>
-              <span class="suite-mock-pill ok">FRAME.IO QC · 92%</span>
-            </div>
-            <div class="suite-mock-row">
-              <div>
-                <div class="suite-mock-name">Villa Toscana — Teaser 60s</div>
-                <div class="suite-mock-sub">PRIORIDAD PARTNER · ENTREGA EN 48 H</div>
-              </div>
-              <span class="suite-mock-pill">EN COLOR · 75%</span>
-            </div>
-            <div class="suite-mock-row">
-              <div>
-                <div class="suite-mock-name">Jasmine Gardens — Gala Film</div>
-                <div class="suite-mock-sub">MATERIAL VALIDADO · EDITOR PRINCIPAL ASIGNADO</div>
-              </div>
-              <span class="suite-mock-pill">MONTAJE · 40%</span>
-            </div>
+
+        <div class="suite-frame">
+          <img id="suitePreviewImg" src="assets/suite-proyectos.png" alt="Suite Private Zomnia - Panel de Gestión de Proyectos" loading="lazy">
+          <div class="suite-empty" id="suiteEmptyPlaceholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <circle cx="8.5" cy="9.5" r="1.5"></circle>
+              <path d="M21 15l-5-5L5 20"></path>
+            </svg>
+            <span id="suiteEmptyText">Sube assets/suite-proyectos.png</span>
           </div>
-          <img src="/assets/suite-private-preview.png" alt="Suite Private Zomnia - Panel de Gestión de Proyectos" loading="lazy" onerror="this.style.display='none'">
         </div>
       </div>
 
@@ -1721,51 +1689,47 @@
     <div class="tier-grid">
       <div class="tier-card fade-up">
         <div class="tier-top">
-          <span class="tier-level mono" data-i18n="tier1.tag">BASE</span>
+          <span class="tier-level" data-i18n="tier1.tag">Base</span>
         </div>
         <h3 data-i18n="tier1.name">On-Demand</h3>
         <p class="tier-ideal" data-i18n="tier1.ideal">Ideal para productoras que necesitan respaldo puntual en fechas específicas.</p>
         <ul class="tier-list">
           <li data-i18n="tier1.l1">Entrega estándar: 10–14 días hábiles.</li>
           <li data-i18n="tier1.l2">Control de calidad interno y 2 rondas de ajuste.</li>
-          <li data-i18n="tier1.l3">Acuerdo de confidencialidad (NDA) y marca blanca incluidos.</li>
+          <li data-i18n="tier1.l3">Comunicación directa vía WhatsApp o email.</li>
+          <li data-i18n="tier1.l4">Acuerdo de confidencialidad (NDA) y marca blanca incluidos.</li>
         </ul>
       </div>
 
       <div class="tier-card featured fade-up">
         <div class="tier-top">
-          <span class="tier-level mono" data-i18n="tier2.tag">ESCALA</span>
-          <span class="tier-badge" data-i18n="tier2.badge">MÁS ELEGIDO</span>
+          <span class="tier-level" data-i18n="tier2.tag">Escala</span>
+          <span class="tier-badge" data-i18n="tier2.badge">Más elegido</span>
         </div>
         <h3 data-i18n="tier2.name">Partner</h3>
         <p class="tier-ideal" data-i18n="tier2.ideal">Ideal para estudios con flujo constante de 2 a 4 eventos mensuales.</p>
         <ul class="tier-list">
           <li data-i18n="tier2.l1">Entrega prioritaria: 5–7 días en teasers / primer corte ágil.</li>
           <li data-i18n="tier2.l2">Acceso VIP completo a Suite Private Zomnia y revisiones en Frame.io.</li>
-          <li data-i18n="tier2.l3">Editor principal asignado para consistencia de estilo + 3 rondas de ajuste.</li>
-          <li data-i18n="tier2.l4">NDA y marca blanca total.</li>
+          <li data-i18n="tier2.l3">Chat privado prioritario con el Director de Postproducción dentro de la Suite.</li>
+          <li data-i18n="tier2.l4">Editor principal asignado para consistencia de estilo + 3 rondas de ajuste.</li>
+          <li data-i18n="tier2.l5">NDA y marca blanca total.</li>
         </ul>
       </div>
 
       <div class="tier-card fade-up">
         <div class="tier-top">
-          <span class="tier-level mono" data-i18n="tier3.tag">TEMPORADA ALTA</span>
+          <span class="tier-level" data-i18n="tier3.tag">Temporada alta</span>
         </div>
         <h3 data-i18n="tier3.name">Black</h3>
         <p class="tier-ideal" data-i18n="tier3.ideal">Ideal para productoras de alto volumen que requieren capacidad garantizada.</p>
         <ul class="tier-list">
           <li data-i18n="tier3.l1">Cupos mensuales reservados exclusivamente para tu calendario.</li>
-          <li data-i18n="tier3.l2">Entrega express (72–96 h en piezas cortas) y atención prioritaria directa.</li>
-          <li data-i18n="tier3.l3">Acceso VIP completo a Suite Private Zomnia + integración blindada de branding/intros.</li>
-          <li data-i18n="tier3.l4">NDA y marca blanca total.</li>
+          <li data-i18n="tier3.l2">Entrega express (72–96 h en piezas cortas) y prioridad máxima en cola.</li>
+          <li data-i18n="tier3.l3">Acceso VIP completo a Suite Private Zomnia + chat privado prioritario con el Director.</li>
+          <li data-i18n="tier3.l4">Integración blindada de tus logos e intros + NDA y marca blanca total.</li>
         </ul>
       </div>
-    </div>
-
-    <div class="tiers-foot">
-      <button type="button" class="btn-outline" data-modal-open>
-        <span data-i18n="tiers.cta">Solicitar Diagnóstico de Flujo y Cotización</span> <span class="btn-arrow">→</span>
-      </button>
     </div>
   </section>
 
@@ -2415,6 +2379,44 @@ Object.assign(TRANSLATIONS.es, {
         "tiers.cta": "Request Workflow Diagnostic & Custom Quote",
         "foot.desc": "White-label audiovisual post-production services for high-value wedding and social event studios. B2B operations with international invoicing.",
         "foot.verified": "B2B OPERATIONS · INTERNATIONAL INVOICING"
+      });
+
+      Object.assign(TRANSLATIONS.es, {
+        "phil.p1": "No trabajamos como un editor freelance más de tu lista. Operamos como una extensión invisible de tu estudio: no cobramos por entregar un archivo, sino por sostener el estándar creativo que esperan tus clientes en cada evento.",
+        "suite.tab1": "Panel de Proyectos",
+        "suite.tab2": "Seguimiento en Vivo",
+        "suite.tab3": "Agenda de Entregas",
+        "tier1.tag": "Base",
+        "tier1.l3": "Comunicación directa vía WhatsApp o email.",
+        "tier1.l4": "Acuerdo de confidencialidad (NDA) y marca blanca incluidos.",
+        "tier2.tag": "Escala",
+        "tier2.badge": "Más elegido",
+        "tier2.l3": "Chat privado prioritario con el Director de Postproducción dentro de la Suite.",
+        "tier2.l4": "Editor principal asignado para consistencia de estilo + 3 rondas de ajuste.",
+        "tier2.l5": "NDA y marca blanca total.",
+        "tier3.tag": "Temporada alta",
+        "tier3.l2": "Entrega express (72–96 h en piezas cortas) y prioridad máxima en cola.",
+        "tier3.l3": "Acceso VIP completo a Suite Private Zomnia + chat privado prioritario con el Director.",
+        "tier3.l4": "Integración blindada de tus logos e intros + NDA y marca blanca total."
+      });
+
+      Object.assign(TRANSLATIONS.en, {
+        "phil.p1": "We don't operate like another freelance editor on your roster. We act as an invisible extension of your studio—we don't bill merely for exporting a file, we are entrusted with upholding the creative standard your clients expect at every event.",
+        "suite.tab1": "Project Dashboard",
+        "suite.tab2": "Live Tracking",
+        "suite.tab3": "Delivery Schedule",
+        "tier1.tag": "Foundation",
+        "tier1.l3": "Direct communication via WhatsApp or email.",
+        "tier1.l4": "Non-disclosure agreement (NDA) and white-label delivery included.",
+        "tier2.tag": "Scale",
+        "tier2.badge": "Most selected",
+        "tier2.l3": "Priority private chat with the Post-Production Director inside the Suite.",
+        "tier2.l4": "Dedicated lead editor for style consistency + 3 revision rounds.",
+        "tier2.l5": "Total NDA and complete white-label execution.",
+        "tier3.tag": "Peak season",
+        "tier3.l2": "Express turnaround (72–96h on short-form pieces) and top queue priority.",
+        "tier3.l3": "Full VIP access to Zomnia Private Suite + priority private chat with the Director.",
+        "tier3.l4": "Shielded integration of your logos and intros + total NDA and white-label execution."
       });
 
 const PORTFOLIO_REELS = [
@@ -3319,6 +3321,56 @@ const PORTFOLIO_REELS = [
           closeVideoModal();
         }
       });
+    })();
+
+    // Suite Private Zomnia Screenshot Viewer
+    (function(){
+      const tabs = document.querySelectorAll('#suiteTabs .suite-tab');
+      const img = document.getElementById('suitePreviewImg');
+      const emptyBox = document.getElementById('suiteEmptyPlaceholder');
+      const emptyText = document.getElementById('suiteEmptyText');
+
+      if(!tabs.length || !img || !emptyBox) return;
+
+      let activeSrc = 'assets/suite-proyectos.png';
+
+      function updatePlaceholderLabel(){
+        const isEn = document.documentElement.lang === 'en';
+        emptyText.textContent = (isEn ? 'Upload ' : 'Sube ') + activeSrc;
+      }
+
+      img.addEventListener('load', () => {
+        img.style.display = 'block';
+        emptyBox.classList.remove('visible');
+      });
+
+      img.addEventListener('error', () => {
+        img.style.display = 'none';
+        updatePlaceholderLabel();
+        emptyBox.classList.add('visible');
+      });
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+
+          activeSrc = tab.getAttribute('data-suite-src') || 'assets/suite-proyectos.png';
+          updatePlaceholderLabel();
+          emptyBox.classList.remove('visible');
+          img.style.display = 'block';
+          img.src = activeSrc;
+        });
+      });
+
+      const langObs = new MutationObserver(() => updatePlaceholderLabel());
+      langObs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+      updatePlaceholderLabel();
     })();
 
     // Fade-up on scroll
