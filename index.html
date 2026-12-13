@@ -54,20 +54,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg-0:#0a0a0a;
-    --bg-1:#121210;
-    --bg-2:#17170f;
-    --hairline:#2a2a24;
-    --hairline-soft:#1d1d18;
-    --ink:#ece8e0;
-    --ink-dim:#a5a196;
-    --ink-mute:#726e64;
-    --gold:#b99a63;
-    --gold-dim:#8a7248;
+    --bg-0:#0a0a0c;
+    --bg-1:#111114;
+    --bg-2:#141418;
+    --bg-input:#16161a;
+    --hairline:rgba(255,255,255,0.08);
+    --hairline-soft:rgba(255,255,255,0.05);
+    --ink:#f4f3f0;
+    --ink-dim:#a1a1aa;
+    --ink-mute:#6b6b76;
+    --gold:#c8a97e;
+    --gold-dim:rgba(200,169,126,0.45);
     --emerald:#5f8a76;
     --slate:#6d7f8c;
     --taupe:#9c7f75;
-    --radius:2px;
+    --radius:10px;
+    --radius-sm:8px;
+    --radius-lg:14px;
   }
 
   *{ box-sizing:border-box; }
@@ -262,15 +265,15 @@
     display:inline-flex;
     align-items:center;
     gap:10px;
-    padding:16px 30px;
+    padding:15px 28px;
     background:var(--ink);
     color:var(--bg-0);
     text-decoration:none;
     font-weight:600;
     font-size:14px;
     font-family:'Inter', sans-serif;
-    letter-spacing:0.01em;
-    border-radius:var(--radius);
+    letter-spacing:0.005em;
+    border-radius:var(--radius-sm);
     border:none;
     cursor:pointer;
     transition:background 0.25s ease, transform 0.25s ease;
@@ -353,17 +356,20 @@
     background:var(--hairline);
     margin-top:44px;
     border:1px solid var(--hairline);
+    border-radius:var(--radius-lg);
+    overflow:hidden;
   }
   @media (max-width:520px){ .pledge-grid{ grid-template-columns:1fr; } }
   .pledge{
-    background:var(--bg-0);
+    background:var(--bg-1);
     padding:26px 24px;
   }
   .pledge .tag{
-    font-family:'JetBrains Mono', monospace;
-    font-size:10.5px;
+    font-family:'Inter', sans-serif;
+    font-size:11.5px;
+    font-weight:600;
     color:var(--gold);
-    letter-spacing:0.1em;
+    letter-spacing:0.06em;
     margin-bottom:10px;
     display:block;
   }
@@ -404,11 +410,13 @@
     gap:1px;
     background:var(--hairline);
     border:1px solid var(--hairline);
+    border-radius:var(--radius-lg);
+    overflow:hidden;
   }
   @media (max-width:760px){ .lut-grid{ grid-template-columns:1fr; } }
   .lut-card{
     background:var(--bg-1);
-    padding:34px 28px 30px;
+    padding:32px 28px 30px;
     position:relative;
   }
   .swatch{
@@ -451,10 +459,11 @@
     letter-spacing:-0.01em;
   }
   .lut-card .lut-code{
-    font-family:'JetBrains Mono', monospace;
-    font-size:10.5px;
-    color:var(--ink-mute);
-    letter-spacing:0.08em;
+    font-family:'Inter', sans-serif;
+    font-size:12px;
+    font-weight:500;
+    color:var(--gold);
+    letter-spacing:0.02em;
     margin-bottom:14px;
     display:block;
   }
@@ -592,11 +601,11 @@
   .reel .play svg{ width:14px; height:14px; margin-left:2px; }
 
   .reel .meta{
-    position:absolute; left:16px; bottom:14px; z-index:2;
-    font-family:'JetBrains Mono', monospace;
-    font-size:10.5px;
+    position:absolute; left:18px; bottom:16px; z-index:2;
+    font-family:'Inter', sans-serif;
+    font-size:12px;
     color:var(--ink-dim);
-    letter-spacing:0.05em;
+    letter-spacing:0.01em;
   }
   .reel .meta .title{
     display:block;
@@ -752,8 +761,8 @@
     overflow:visible;
     background:var(--bg-1);
     border:1px solid var(--hairline);
-    border-radius:var(--radius);
-    padding:32px 32px 26px;
+    border-radius:var(--radius-lg);
+    padding:32px 32px 28px;
     box-shadow:0 32px 90px rgba(0,0,0,0.8);
     transform:translateY(14px) scale(0.98);
     transition:transform 0.3s ease;
@@ -1234,7 +1243,7 @@
     position:relative;
     background:var(--bg-1);
     border:1px solid var(--hairline);
-    border-radius:var(--radius);
+    border-radius:var(--radius-lg);
     overflow:hidden;
     min-height:320px;
     display:flex;
@@ -1329,17 +1338,20 @@
     gap:1px;
     background:var(--hairline);
     border:1px solid var(--hairline);
+    border-radius:var(--radius-lg);
+    overflow:hidden;
   }
   .suite-item{
-    background:var(--bg-0);
+    background:var(--bg-1);
     padding:22px 24px;
   }
   .suite-item .tag{
-    font-family:'JetBrains Mono', monospace;
-    font-size:10px;
-    letter-spacing:0.12em;
+    font-family:'Inter', sans-serif;
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:0.02em;
     color:var(--gold);
-    margin-bottom:8px;
+    margin-bottom:6px;
     display:block;
   }
   .suite-item h3{
@@ -1488,6 +1500,8 @@
     color:var(--gold);
     background:rgba(185,154,99,0.06);
   }
+
+  
 
   /* fade-in on scroll */
   .fade-up{
@@ -1673,22 +1687,22 @@
 
       <div class="suite-benefits fade-up">
         <div class="suite-item">
-          <span class="tag mono">01 // VISIBILITY</span>
+          <span class="tag">01</span>
           <h3 data-i18n="suite.b1.t">Seguimiento en tiempo real</h3>
           <p data-i18n="suite.b1.p">Visualiza el avance porcentual de cada proyecto y su fecha exacta de entrega.</p>
         </div>
         <div class="suite-item">
-          <span class="tag mono">02 // DOUBLE QC</span>
+          <span class="tag">02</span>
           <h3 data-i18n="suite.b2.t">Doble filtro de calidad (QC)</h3>
           <p data-i18n="suite.b2.p">Ningún corte llega a tus manos sin pasar primero por revisión de dirección interna en Frame.io.</p>
         </div>
         <div class="suite-item">
-          <span class="tag mono">03 // ZERO FRICTION</span>
+          <span class="tag">03</span>
           <h3 data-i18n="suite.b3.t">Cero fricción operativa</h3>
           <p data-i18n="suite.b3.p">Centraliza enlaces, notas de estilo, agenda de entregas y aprobaciones en un único lugar.</p>
         </div>
         <div class="suite-item">
-          <span class="tag mono">04 // WHITE LABEL</span>
+          <span class="tag">04</span>
           <h3 data-i18n="suite.b4.t">Blindaje de marca blanca</h3>
           <p data-i18n="suite.b4.p">Separación estricta entre edición base e integración final de tus logos e intros.</p>
         </div>
@@ -1837,8 +1851,15 @@
           </div>
 
           <div class="en-field">
-            <label for="enInvestment" id="lblInvestment">Inversión mensual estimada en postproducción (USD) *</label>
-            <select id="enInvestment" name="monthly_investment" required></select>
+            <label id="lblInvestment">Inversión mensual estimada en postproducción (USD) *</label>
+            <input type="hidden" id="enInvestment" name="monthly_investment" required value="">
+            <div class="custom-select" id="enInvestmentSelect">
+              <button type="button" class="custom-select-trigger is-placeholder" id="enInvestmentTrigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="custom-select-value" id="enInvestmentText">Selecciona un rango...</span>
+                <svg class="custom-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <ul class="custom-select-menu" id="enInvestmentMenu" role="listbox" tabindex="-1"></ul>
+            </div>
           </div>
 
           <div class="en-field">
@@ -2871,7 +2892,11 @@ const PORTFOLIO_REELS = [
       const channelInput = document.getElementById('enChannelInput');
       const pillsWrap = document.getElementById('enChannelPills');
       const directContact = document.getElementById('enDirectContact');
-      const investmentSelect = document.getElementById('enInvestment');
+      const investmentInput = document.getElementById('enInvestment');
+      const investmentSelectBox = document.getElementById('enInvestmentSelect');
+      const investmentTrigger = document.getElementById('enInvestmentTrigger');
+      const investmentText = document.getElementById('enInvestmentText');
+      const investmentMenu = document.getElementById('enInvestmentMenu');
       const notesInput = document.getElementById('enWorkflowNotes');
 
       const contWrap = document.getElementById('esContinuationWrap');
@@ -2885,6 +2910,7 @@ const PORTFOLIO_REELS = [
       if(!form) return;
 
       let activeLang = document.documentElement.lang === 'en' ? 'en' : 'es';
+      let selectedInvestmentIndex = -1;
 
       function updateSubmitButtonText(){
         const copy = FORM_COPY[activeLang];
@@ -2921,15 +2947,103 @@ const PORTFOLIO_REELS = [
         });
       }
 
+      function closeInvestmentMenu(){
+        if(!investmentSelectBox) return;
+        investmentSelectBox.classList.remove('open');
+        investmentTrigger.setAttribute('aria-expanded', 'false');
+      }
+
+      function selectInvestmentByIndex(idx){
+        const options = FORM_COPY[activeLang].invOptions;
+        if(idx < 0 || idx >= options.length) return;
+        selectedInvestmentIndex = idx;
+        const val = options[idx];
+        investmentInput.value = val;
+        investmentText.textContent = val;
+        investmentTrigger.classList.remove('is-placeholder', 'is-invalid');
+        errorBox.classList.remove('visible');
+        investmentMenu.querySelectorAll('.custom-select-option').forEach((li, i) => {
+          const isSel = i === idx;
+          li.classList.toggle('selected', isSel);
+          li.setAttribute('aria-selected', isSel ? 'true' : 'false');
+        });
+      }
+
       function renderInvestmentOptions(lang){
         const copy = FORM_COPY[lang];
-        const prevIndex = investmentSelect.selectedIndex;
-        investmentSelect.innerHTML = `<option value="" disabled selected>${copy.invPlaceholder}</option>` +
-          copy.invOptions.map(opt => `<option value="${opt}">${opt}</option>`).join('');
-        if(prevIndex > 0 && prevIndex <= copy.invOptions.length){
-          investmentSelect.selectedIndex = prevIndex;
+        investmentMenu.innerHTML = copy.invOptions.map((opt, idx) => {
+          const isSel = idx === selectedInvestmentIndex;
+          return `<li class="custom-select-option${isSel ? ' selected' : ''}" role="option" aria-selected="${isSel ? 'true' : 'false'}" data-index="${idx}" tabindex="-1">${opt}</li>`;
+        }).join('');
+
+        if(selectedInvestmentIndex >= 0 && selectedInvestmentIndex < copy.invOptions.length){
+          const val = copy.invOptions[selectedInvestmentIndex];
+          investmentInput.value = val;
+          investmentText.textContent = val;
+          investmentTrigger.classList.remove('is-placeholder');
+        } else {
+          investmentInput.value = '';
+          investmentText.textContent = copy.invPlaceholder;
+          investmentTrigger.classList.add('is-placeholder');
         }
+
+        investmentMenu.querySelectorAll('.custom-select-option').forEach(li => {
+          li.addEventListener('click', () => {
+            selectInvestmentByIndex(Number(li.getAttribute('data-index')));
+            closeInvestmentMenu();
+            investmentTrigger.focus();
+          });
+          li.addEventListener('keydown', (e) => {
+            const items = Array.from(investmentMenu.querySelectorAll('.custom-select-option'));
+            const cur = items.indexOf(li);
+            if(e.key === 'ArrowDown'){
+              e.preventDefault();
+              items[Math.min(cur + 1, items.length - 1)].focus();
+            } else if(e.key === 'ArrowUp'){
+              e.preventDefault();
+              items[Math.max(cur - 1, 0)].focus();
+            } else if(e.key === 'Enter' || e.key === ' '){
+              e.preventDefault();
+              selectInvestmentByIndex(Number(li.getAttribute('data-index')));
+              closeInvestmentMenu();
+              investmentTrigger.focus();
+            } else if(e.key === 'Escape'){
+              e.preventDefault();
+              e.stopPropagation();
+              closeInvestmentMenu();
+              investmentTrigger.focus();
+            }
+          });
+        });
       }
+
+      investmentTrigger.addEventListener('click', () => {
+        const isOpen = investmentSelectBox.classList.toggle('open');
+        investmentTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if(isOpen){
+          const target = investmentMenu.querySelector('.custom-select-option.selected') || investmentMenu.querySelector('.custom-select-option');
+          if(target){ target.focus(); }
+        }
+      });
+
+      investmentTrigger.addEventListener('keydown', (e) => {
+        if(e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          investmentSelectBox.classList.add('open');
+          investmentTrigger.setAttribute('aria-expanded', 'true');
+          const target = investmentMenu.querySelector('.custom-select-option.selected') || investmentMenu.querySelector('.custom-select-option');
+          if(target){ target.focus(); }
+        } else if(e.key === 'Escape' && investmentSelectBox.classList.contains('open')){
+          e.stopPropagation();
+          closeInvestmentMenu();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if(!investmentSelectBox.contains(e.target)){
+          closeInvestmentMenu();
+        }
+      });
 
       window.syncModalFormLanguage = function(lang){
         activeLang = lang === 'en' ? 'en' : 'es';
@@ -2975,6 +3089,10 @@ const PORTFOLIO_REELS = [
         const copy = FORM_COPY[currentLang];
 
         form.reset();
+        selectedInvestmentIndex = -1;
+        investmentInput.value = '';
+        closeInvestmentMenu();
+        investmentTrigger.classList.remove('is-invalid');
         form.style.display = 'flex';
         successView.classList.remove('visible');
         errorBox.textContent = '';
@@ -3014,6 +3132,16 @@ const PORTFOLIO_REELS = [
         const copy = FORM_COPY[activeLang];
         errorBox.textContent = '';
         errorBox.classList.remove('visible');
+
+        if(!investmentInput.value){
+          investmentTrigger.classList.add('is-invalid');
+          errorBox.textContent = activeLang === 'en'
+            ? 'Please select an estimated monthly post-production investment tier.'
+            : 'Por favor selecciona un rango de inversión mensual estimada.';
+          errorBox.classList.add('visible');
+          investmentTrigger.focus();
+          return;
+        }
 
         submitBtn.disabled = true;
         submitLabel.textContent = copy.submitting;
