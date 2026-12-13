@@ -7,22 +7,24 @@
 <title>Zomnia Studios — Convocatoria de Editores</title>
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#0a0a0c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg-0:#0a0a0a;
-    --bg-1:#121210;
-    --hairline:#2a2a24;
-    --hairline-soft:#1d1d18;
-    --ink:#ece8e0;
-    --ink-dim:#a5a196;
-    --ink-mute:#726e64;
-    --gold:#b99a63;
-    --gold-dim:#8a7248;
-    --radius:2px;
+    --bg-0:#0a0a0c;
+    --bg-1:#111114;
+    --bg-input:#16161a;
+    --hairline:rgba(255,255,255,0.08);
+    --hairline-soft:rgba(255,255,255,0.05);
+    --ink:#f4f3f0;
+    --ink-dim:#a1a1aa;
+    --ink-mute:#6b6b76;
+    --gold:#c8a97e;
+    --gold-dim:rgba(200,169,126,0.45);
+    --radius-sm:8px;
+    --radius-lg:14px;
   }
 
   *{ box-sizing:border-box; }
@@ -37,29 +39,14 @@
     overflow-x:hidden;
   }
 
-  ::selection{ background:var(--gold-dim); color:var(--bg-0); }
-  .mono{ font-family:'JetBrains Mono', monospace; letter-spacing:0.08em; }
-
-  .reg-mark{
-    position:fixed;
-    width:18px; height:18px;
-    z-index:60;
-    pointer-events:none;
-    opacity:0.55;
-  }
-  .reg-mark svg{ width:100%; height:100%; display:block; }
-  .reg-mark.tl{ top:18px; left:18px; }
-  .reg-mark.tr{ top:18px; right:18px; }
-  .reg-mark.bl{ bottom:18px; left:18px; }
-  .reg-mark.br{ bottom:18px; right:18px; }
-  @media (max-width:640px){ .reg-mark{ display:none; } }
+  ::selection{ background:var(--gold); color:var(--bg-0); }
 
   .ticker{
     position:sticky; top:0; z-index:50;
     display:flex; align-items:center; justify-content:space-between;
     padding:14px 40px;
-    background:rgba(10,10,10,0.88);
-    backdrop-filter:blur(6px);
+    background:rgba(10,10,12,0.88);
+    backdrop-filter:blur(8px);
     border-bottom:1px solid var(--hairline-soft);
   }
   .brand{
@@ -84,9 +71,9 @@
     font-weight:600;
   }
   .ticker-tag{
-    font-family:'JetBrains Mono', monospace;
-    font-size:10.5px;
-    letter-spacing:0.12em;
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:0.02em;
     color:var(--ink-mute);
   }
   @media (max-width:640px){
@@ -97,19 +84,19 @@
   .wrap{
     max-width:860px;
     margin:0 auto;
-    padding:80px 28px 110px;
+    padding:76px 28px 110px;
   }
   @media (max-width:640px){
     .wrap{ padding:52px 18px 80px; }
   }
 
   .eyebrow{
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px;
-    letter-spacing:0.22em;
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:0.12em;
     text-transform:uppercase;
     color:var(--gold);
-    margin-bottom:20px;
+    margin-bottom:18px;
     display:flex;
     align-items:center;
     gap:12px;
@@ -135,14 +122,15 @@
     line-height:1.75;
     color:var(--ink-dim);
     max-width:62ch;
-    margin:0 0 48px;
+    margin:0 0 46px;
   }
 
   .card{
     background:var(--bg-1);
     border:1px solid var(--hairline);
-    border-radius:var(--radius);
+    border-radius:var(--radius-lg);
     padding:36px 34px;
+    box-shadow:0 24px 70px rgba(0,0,0,0.45);
   }
   @media (max-width:640px){
     .card{ padding:24px 18px; }
@@ -168,11 +156,11 @@
     gap:8px;
   }
   .field label{
-    font-family:'JetBrains Mono', monospace;
-    font-size:10.5px;
-    letter-spacing:0.1em;
-    text-transform:uppercase;
-    color:var(--ink-dim);
+    font-family:'Inter', sans-serif;
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:-0.005em;
+    color:#d4d4d8;
   }
   .field-hint{
     font-size:13.5px;
@@ -182,36 +170,116 @@
   }
 
   .field input,
-  .field select,
   .field textarea{
     width:100%;
-    background:var(--bg-0);
-    border:1px solid rgba(255,255,255,0.1);
-    border-radius:var(--radius);
+    background:var(--bg-input);
+    border:1px solid rgba(255,255,255,0.10);
+    border-radius:var(--radius-sm);
     padding:12px 14px;
     color:var(--ink);
     font-family:'Inter', sans-serif;
     font-size:14px;
     outline:none;
-    transition:border-color 0.2s ease;
-  }
-  .field select option{
-    background:var(--bg-0);
-    color:var(--ink);
+    transition:border-color 0.2s ease, box-shadow 0.2s ease;
   }
   .field input::placeholder,
   .field textarea::placeholder{
-    color:rgba(236,232,224,0.3);
+    color:rgba(244,243,240,0.32);
     opacity:1;
   }
   .field input:focus,
-  .field select:focus,
   .field textarea:focus{
     border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(200,169,126,0.12);
   }
   .field textarea{
     resize:vertical;
     min-height:92px;
+  }
+
+  /* Custom Dropdown (sin <select> nativo) */
+  .custom-select{
+    position:relative;
+    width:100%;
+  }
+  .custom-select-trigger{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    background:var(--bg-input);
+    border:1px solid rgba(255,255,255,0.10);
+    border-radius:var(--radius-sm);
+    padding:12px 14px;
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:14px;
+    text-align:left;
+    cursor:pointer;
+    outline:none;
+    transition:border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .custom-select-trigger.is-placeholder{
+    color:rgba(244,243,240,0.38);
+  }
+  .custom-select-trigger:focus,
+  .custom-select.open .custom-select-trigger{
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(200,169,126,0.12);
+  }
+  .custom-select-trigger.is-invalid{
+    border-color:#e08a7b;
+    box-shadow:0 0 0 3px rgba(224,138,123,0.12);
+  }
+  .custom-select-chevron{
+    width:16px;
+    height:16px;
+    flex-shrink:0;
+    color:var(--ink-dim);
+    transition:transform 0.2s ease, color 0.2s ease;
+  }
+  .custom-select.open .custom-select-chevron{
+    transform:rotate(180deg);
+    color:var(--gold);
+  }
+  .custom-select-menu{
+    position:absolute;
+    top:calc(100% + 6px);
+    left:0;
+    right:0;
+    z-index:100;
+    list-style:none;
+    margin:0;
+    padding:6px;
+    background:#16161a;
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:10px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.78);
+    display:none;
+  }
+  .custom-select.open .custom-select-menu{
+    display:block;
+  }
+  .custom-select-option{
+    padding:10px 12px;
+    border-radius:6px;
+    font-family:'Inter', sans-serif;
+    font-size:13.5px;
+    color:var(--ink-dim);
+    cursor:pointer;
+    outline:none;
+    transition:background 0.15s ease, color 0.15s ease;
+  }
+  .custom-select-option:hover,
+  .custom-select-option:focus{
+    background:rgba(200,169,126,0.12);
+    color:var(--ink);
+  }
+  .custom-select-option.selected{
+    background:rgba(200,169,126,0.10);
+    color:var(--gold);
+    font-weight:500;
   }
 
   /* Software multi-select pills */
@@ -224,22 +292,28 @@
     display:inline-flex;
     align-items:center;
     gap:8px;
-    background:var(--bg-0);
-    border:1px solid rgba(255,255,255,0.1);
-    border-radius:var(--radius);
-    padding:10px 14px;
+    background:var(--bg-input);
+    border:1px solid rgba(255,255,255,0.10);
+    border-radius:var(--radius-sm);
+    padding:10px 15px;
+    font-family:'Inter', sans-serif;
     font-size:13.5px;
+    font-weight:500;
     color:var(--ink-dim);
     cursor:pointer;
     user-select:none;
     transition:border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  }
+  .soft-pill:hover{
+    border-color:rgba(200,169,126,0.45);
+    color:var(--ink);
   }
   .soft-pill input{
     display:none;
   }
   .soft-pill.active{
     border-color:var(--gold);
-    background:rgba(185,154,99,0.12);
+    background:rgba(200,169,126,0.12);
     color:var(--gold);
   }
 
@@ -260,15 +334,13 @@
     grid-template-columns:1.1fr 1.6fr 0.9fr auto;
     gap:10px;
     align-items:end;
-    background:rgba(10,10,10,0.6);
-    border:1px solid var(--hairline-soft);
+    background:rgba(22,22,26,0.45);
+    border:1px solid var(--hairline);
     padding:14px;
-    border-radius:var(--radius);
+    border-radius:10px;
   }
   @media (max-width:740px){
-    .project-row{
-      grid-template-columns:1fr;
-    }
+    .project-row{ grid-template-columns:1fr; }
   }
   .project-col{
     display:flex;
@@ -276,22 +348,21 @@
     gap:6px;
   }
   .project-col span{
-    font-family:'JetBrains Mono', monospace;
-    font-size:9.5px;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    color:var(--ink-mute);
+    font-family:'Inter', sans-serif;
+    font-size:12px;
+    font-weight:500;
+    color:var(--ink-dim);
   }
   .remove-row{
-    background:transparent;
+    background:var(--bg-input);
     border:1px solid var(--hairline);
     color:var(--ink-mute);
     height:42px;
     padding:0 12px;
-    border-radius:var(--radius);
+    border-radius:var(--radius-sm);
     cursor:pointer;
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px;
+    font-family:'Inter', sans-serif;
+    font-size:12px;
     transition:border-color 0.2s ease, color 0.2s ease;
   }
   .remove-row:hover{
@@ -307,15 +378,15 @@
     border:1px dashed var(--gold-dim);
     color:var(--gold);
     padding:10px 16px;
-    border-radius:var(--radius);
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px;
-    letter-spacing:0.08em;
+    border-radius:var(--radius-sm);
+    font-family:'Inter', sans-serif;
+    font-size:13px;
+    font-weight:500;
     cursor:pointer;
     transition:background 0.2s ease, border-color 0.2s ease;
   }
   .add-row-btn:hover{
-    background:rgba(185,154,99,0.08);
+    background:rgba(200,169,126,0.08);
     border-color:var(--gold);
   }
   .add-row-btn:disabled{
@@ -339,13 +410,13 @@
     justify-content:center;
     gap:10px;
     width:100%;
-    padding:16px 30px;
+    padding:15px 28px;
     background:var(--ink);
     color:var(--bg-0);
     font-weight:600;
     font-size:14px;
     font-family:'Inter', sans-serif;
-    border-radius:var(--radius);
+    border-radius:var(--radius-sm);
     border:none;
     cursor:pointer;
     transition:background 0.25s ease, transform 0.25s ease;
@@ -364,7 +435,7 @@
     margin:0 auto 20px;
     border-radius:50%;
     border:1px solid var(--gold);
-    background:rgba(185,154,99,0.1);
+    background:rgba(200,169,126,0.1);
     display:flex;
     align-items:center;
     justify-content:center;
@@ -386,17 +457,12 @@
 </head>
 <body>
 
-  <div class="reg-mark tl"><svg viewBox="0 0 18 18"><line x1="9" y1="0" x2="9" y2="18" stroke="#b99a63" stroke-width="1"/><line x1="0" y1="9" x2="18" y2="9" stroke="#b99a63" stroke-width="1"/><circle cx="9" cy="9" r="5" fill="none" stroke="#b99a63" stroke-width="1"/></svg></div>
-  <div class="reg-mark tr"><svg viewBox="0 0 18 18"><line x1="9" y1="0" x2="9" y2="18" stroke="#b99a63" stroke-width="1"/><line x1="0" y1="9" x2="18" y2="9" stroke="#b99a63" stroke-width="1"/><circle cx="9" cy="9" r="5" fill="none" stroke="#b99a63" stroke-width="1"/></svg></div>
-  <div class="reg-mark bl"><svg viewBox="0 0 18 18"><line x1="9" y1="0" x2="9" y2="18" stroke="#b99a63" stroke-width="1"/><line x1="0" y1="9" x2="18" y2="9" stroke="#b99a63" stroke-width="1"/><circle cx="9" cy="9" r="5" fill="none" stroke="#b99a63" stroke-width="1"/></svg></div>
-  <div class="reg-mark br"><svg viewBox="0 0 18 18"><line x1="9" y1="0" x2="9" y2="18" stroke="#b99a63" stroke-width="1"/><line x1="0" y1="9" x2="18" y2="9" stroke="#b99a63" stroke-width="1"/><circle cx="9" cy="9" r="5" fill="none" stroke="#b99a63" stroke-width="1"/></svg></div>
-
   <header class="ticker">
     <div class="brand">
       <img src="/logo1.png" alt="Zomnia Studios" onerror="this.src='../logo1.png'">
       <span class="brand-text">ZOMNIA <em>STUDIOS</em></span>
     </div>
-    <span class="ticker-tag">PORTAL INTERNO DE SELECCIÓN · NDA</span>
+    <span class="ticker-tag">Portal privado de selección · NDA</span>
   </header>
 
   <main class="wrap">
@@ -423,14 +489,20 @@
             <input type="text" id="contactDetail" name="contact_detail" required placeholder="Ej: +54 9 11... o correo@dominio.com">
           </div>
           <div class="field">
-            <label for="experience">Años de experiencia editando bodas/eventos *</label>
-            <select id="experience" name="experience_years" required>
-              <option value="" disabled selected>Selecciona un rango...</option>
-              <option value="Menos de 2 años">Menos de 2 años</option>
-              <option value="2 a 5 años">2 a 5 años</option>
-              <option value="5 a 10 años">5 a 10 años</option>
-              <option value="Más de 10 años">Más de 10 años</option>
-            </select>
+            <label>Años de experiencia editando bodas/eventos *</label>
+            <input type="hidden" id="experience" name="experience_years" required value="">
+            <div class="custom-select" id="experienceSelect">
+              <button type="button" class="custom-select-trigger is-placeholder" id="experienceTrigger" aria-haspopup="listbox" aria-expanded="false">
+                <span id="experienceText">Selecciona un rango...</span>
+                <svg class="custom-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <ul class="custom-select-menu" id="experienceMenu" role="listbox" tabindex="-1">
+                <li class="custom-select-option" role="option" data-value="Menos de 2 años" tabindex="-1">Menos de 2 años</li>
+                <li class="custom-select-option" role="option" data-value="2 a 5 años" tabindex="-1">2 a 5 años</li>
+                <li class="custom-select-option" role="option" data-value="5 a 10 años" tabindex="-1">5 a 10 años</li>
+                <li class="custom-select-option" role="option" data-value="Más de 10 años" tabindex="-1">Más de 10 años</li>
+              </ul>
+            </div>
           </div>
         </div>
 
@@ -467,7 +539,7 @@
 
       <div class="success" id="talentSuccess" aria-live="polite">
         <div class="check">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#b99a63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c8a97e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="20 6 9 17 4 12"></polyline>
           </svg>
         </div>
@@ -491,6 +563,79 @@
       const submitLabel = document.getElementById('talentSubmitLabel');
       const errorBox = document.getElementById('talentError');
       const successView = document.getElementById('talentSuccess');
+
+      // Custom dropdown para Años de experiencia
+      const expInput = document.getElementById('experience');
+      const expSelectBox = document.getElementById('experienceSelect');
+      const expTrigger = document.getElementById('experienceTrigger');
+      const expText = document.getElementById('experienceText');
+      const expMenu = document.getElementById('experienceMenu');
+      const expOptions = Array.from(expMenu.querySelectorAll('.custom-select-option'));
+
+      function closeExpMenu(){
+        expSelectBox.classList.remove('open');
+        expTrigger.setAttribute('aria-expanded', 'false');
+      }
+
+      function chooseExpOption(opt){
+        const val = opt.getAttribute('data-value');
+        expInput.value = val;
+        expText.textContent = val;
+        expTrigger.classList.remove('is-placeholder', 'is-invalid');
+        errorBox.classList.remove('visible');
+        expOptions.forEach(o => {
+          const sel = o === opt;
+          o.classList.toggle('selected', sel);
+          o.setAttribute('aria-selected', sel ? 'true' : 'false');
+        });
+        closeExpMenu();
+        expTrigger.focus();
+      }
+
+      expTrigger.addEventListener('click', () => {
+        const isOpen = expSelectBox.classList.toggle('open');
+        expTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if(isOpen){
+          const target = expMenu.querySelector('.selected') || expOptions[0];
+          if(target){ target.focus(); }
+        }
+      });
+
+      expTrigger.addEventListener('keydown', (e) => {
+        if(e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          expSelectBox.classList.add('open');
+          expTrigger.setAttribute('aria-expanded', 'true');
+          const target = expMenu.querySelector('.selected') || expOptions[0];
+          if(target){ target.focus(); }
+        } else if(e.key === 'Escape'){
+          closeExpMenu();
+        }
+      });
+
+      expOptions.forEach((opt, idx) => {
+        opt.addEventListener('click', () => chooseExpOption(opt));
+        opt.addEventListener('keydown', (e) => {
+          if(e.key === 'ArrowDown'){
+            e.preventDefault();
+            expOptions[Math.min(idx + 1, expOptions.length - 1)].focus();
+          } else if(e.key === 'ArrowUp'){
+            e.preventDefault();
+            expOptions[Math.max(idx - 1, 0)].focus();
+          } else if(e.key === 'Enter' || e.key === ' '){
+            e.preventDefault();
+            chooseExpOption(opt);
+          } else if(e.key === 'Escape'){
+            e.preventDefault();
+            closeExpMenu();
+            expTrigger.focus();
+          }
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if(!expSelectBox.contains(e.target)){ closeExpMenu(); }
+      });
 
       softwarePills.forEach(pill => {
         const cb = pill.querySelector('input[type="checkbox"]');
@@ -553,6 +698,14 @@
         errorBox.textContent = '';
         errorBox.classList.remove('visible');
 
+        if(!expInput.value){
+          expTrigger.classList.add('is-invalid');
+          errorBox.textContent = 'Selecciona tus años de experiencia editando bodas/eventos.';
+          errorBox.classList.add('visible');
+          expTrigger.focus();
+          return;
+        }
+
         const selectedSoftware = Array.from(document.querySelectorAll('#softwareGroup input[type="checkbox"]:checked'))
           .map(cb => cb.value);
 
@@ -577,7 +730,7 @@
           "País y zona horaria": document.getElementById('countryTz').value.trim(),
           "Contacto directo": document.getElementById('contactDetail').value.trim(),
           "Software principal": selectedSoftware.join(', '),
-          "Experiencia en bodas/eventos": document.getElementById('experience').value,
+          "Experiencia en bodas/eventos": expInput.value,
           "Disponibilidad y notas": document.getElementById('availability').value.trim()
         };
 
