@@ -7,7 +7,7 @@
 <title>Zomnia Studios — Convocatoria de Editores</title>
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
-<meta name="theme-color" content="#0a0a0c">
+<meta name="theme-color" content="#080808">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -45,7 +45,7 @@
     position:sticky; top:0; z-index:50;
     display:flex; align-items:center; justify-content:space-between;
     padding:14px 40px;
-    background:rgba(10,10,12,0.88);
+    background:rgba(8,8,8,0.88);
     backdrop-filter:blur(8px);
     border-bottom:1px solid var(--hairline-soft);
   }
@@ -160,7 +160,7 @@
     font-size:13px;
     font-weight:500;
     letter-spacing:-0.005em;
-    color:#d4d4d8;
+    color:#d4d4d4;
   }
   .field-hint{
     font-size:13.5px;
@@ -174,7 +174,7 @@
   .field textarea{
     width:100%;
     background:var(--bg-input);
-    border:1px solid rgba(255,255,255,0.10);
+    border:1px solid var(--hairline);
     border-radius:var(--radius-sm);
     padding:12px 14px;
     color:var(--ink);
@@ -182,6 +182,11 @@
     font-size:14px;
     outline:none;
     transition:border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .field input[type="text"]:hover,
+  .field input[type="url"]:hover,
+  .field textarea:hover{
+    border-color:var(--hairline-hover);
   }
   .field input::placeholder,
   .field textarea::placeholder{
@@ -210,7 +215,7 @@
     justify-content:space-between;
     gap:12px;
     background:var(--bg-input);
-    border:1px solid rgba(255,255,255,0.10);
+    border:1px solid var(--hairline);
     border-radius:var(--radius-sm);
     padding:12px 14px;
     color:var(--ink);
@@ -220,6 +225,9 @@
     cursor:pointer;
     outline:none;
     transition:border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .custom-select-trigger:hover{
+    border-color:var(--hairline-hover);
   }
   .custom-select-trigger.is-placeholder{
     color:rgba(244,243,240,0.38);
@@ -253,8 +261,8 @@
     list-style:none;
     margin:0;
     padding:6px;
-    background:#16161a;
-    border:1px solid rgba(255,255,255,0.12);
+    background:#181818;
+    border:1px solid var(--hairline-hover);
     border-radius:10px;
     box-shadow:0 20px 50px rgba(0,0,0,0.78);
     display:none;
@@ -325,8 +333,8 @@
     gap:14px;
   }
   .nda-notice{
-    background:#16161a;
-    border:1px solid rgba(255,255,255,0.06);
+    background:#181818;
+    border:1px solid var(--hairline);
     border-left:2px solid var(--gold);
     border-radius:var(--radius-sm);
     padding:13px 16px;
@@ -345,7 +353,7 @@
     margin-top:4px;
   }
   .project-card{
-    background:rgba(22,22,26,0.45);
+    background:rgba(24,24,24,0.65);
     border:1px solid var(--hairline);
     border-radius:12px;
     padding:18px 20px 20px;
@@ -400,7 +408,7 @@
     font-family:'Inter', sans-serif;
     font-size:12.5px;
     font-weight:500;
-    color:#d4d4d8;
+    color:#d4d4d4;
   }
   .add-row-btn{
     margin-top:4px;
@@ -432,8 +440,8 @@
     display:flex;
     align-items:flex-start;
     gap:12px;
-    background:#16161a;
-    border:1px solid rgba(255,255,255,0.08);
+    background:#181818;
+    border:1px solid var(--hairline);
     border-radius:10px;
     padding:15px 16px;
     cursor:pointer;
@@ -633,7 +641,7 @@
         <label class="nda-check-wrap" id="ndaCheckWrap" for="ndaDeclaration">
           <input type="checkbox" class="nda-check-input" id="ndaDeclaration" name="declaracion_nda" value="Confirmado" required>
           <span class="nda-check-box" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#080808" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
           </span>
