@@ -13,14 +13,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg-0:#0a0a0c;
-    --bg-1:#111114;
-    --bg-input:#16161a;
+    --bg-0:#080808;
+    --bg-1:#121212;
+    --bg-input:#181818;
     --hairline:rgba(255,255,255,0.08);
+    --hairline-hover:rgba(255,255,255,0.14);
     --hairline-soft:rgba(255,255,255,0.05);
     --ink:#f4f3f0;
-    --ink-dim:#a1a1aa;
-    --ink-mute:#6b6b76;
+    --ink-dim:#a3a3a3;
+    --ink-mute:#737373;
     --gold:#c8a97e;
     --gold-dim:rgba(200,169,126,0.45);
     --radius-sm:8px;
@@ -82,7 +83,7 @@
   }
 
   .wrap{
-    max-width:880px;
+    max-width:920px;
     margin:0 auto;
     padding:76px 28px 110px;
   }
@@ -155,7 +156,8 @@
     flex-direction:column;
     gap:8px;
   }
-  .field label{
+  .field label,
+  .field-label{
     font-family:'Inter', sans-serif;
     font-size:13px;
     font-weight:500;
@@ -171,6 +173,7 @@
 
   .field input[type="text"],
   .field input[type="url"],
+  .field input[type="number"],
   .field textarea{
     width:100%;
     background:var(--bg-input);
@@ -203,6 +206,17 @@
     min-height:92px;
   }
 
+  /* Quitar flechas spinner nativas en inputs numéricos */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button{
+    -webkit-appearance:none;
+    margin:0;
+  }
+  input[type="number"]{
+    -moz-appearance:textfield;
+    appearance:textfield;
+  }
+
   /* Custom Dropdown */
   .custom-select{
     position:relative;
@@ -213,7 +227,7 @@
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:12px;
+    gap:10px;
     background:var(--bg-input);
     border:1px solid var(--hairline);
     border-radius:var(--radius-sm);
@@ -241,9 +255,14 @@
     border-color:#e08a7b;
     box-shadow:0 0 0 3px rgba(224,138,123,0.12);
   }
+  .custom-select-value{
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
   .custom-select-chevron{
-    width:16px;
-    height:16px;
+    width:15px;
+    height:15px;
     flex-shrink:0;
     color:var(--ink-dim);
     transition:transform 0.2s ease, color 0.2s ease;
@@ -257,24 +276,27 @@
     top:calc(100% + 6px);
     left:0;
     right:0;
-    z-index:100;
+    z-index:120;
     list-style:none;
     margin:0;
     padding:6px;
     background:#181818;
     border:1px solid var(--hairline-hover);
     border-radius:10px;
-    box-shadow:0 20px 50px rgba(0,0,0,0.78);
+    box-shadow:0 20px 50px rgba(0,0,0,0.82);
     display:none;
+    max-height:250px;
+    overflow-y:auto;
   }
   .custom-select.open .custom-select-menu{
     display:block;
   }
   .custom-select-option{
-    padding:10px 12px;
+    padding:9px 12px;
     border-radius:6px;
     font-family:'Inter', sans-serif;
     font-size:13.5px;
+    line-height:1.4;
     color:var(--ink-dim);
     cursor:pointer;
     outline:none;
@@ -291,61 +313,150 @@
     font-weight:500;
   }
 
-  /* Software multi-select pills (Sentence case) */
-  .soft-grid{
-    display:flex;
-    flex-wrap:wrap;
+  /* Grillado uniforme 4 columnas (Software y Medios de pago) + Segmented Control (Inglés) */
+  .pill-grid-4{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
     gap:10px;
   }
-  .soft-pill{
-    display:inline-flex;
+  @media (max-width:680px){
+    .pill-grid-4{ grid-template-columns:repeat(2, 1fr); }
+  }
+  .choice-pill{
+    height:44px;
+    display:flex;
     align-items:center;
+    justify-content:center;
+    text-align:center;
+    white-space:nowrap;
     background:var(--bg-input);
-    border:1px solid rgba(255,255,255,0.10);
+    border:1px solid var(--hairline);
     border-radius:var(--radius-sm);
-    padding:10px 15px;
+    padding:0 12px;
     font-family:'Inter', sans-serif;
-    font-size:13.5px;
+    font-size:13px;
     font-weight:500;
     color:var(--ink-dim);
     cursor:pointer;
     user-select:none;
-    transition:border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    transition:all 0.18s ease;
   }
-  .soft-pill:hover{
-    border-color:rgba(200,169,126,0.45);
+  .choice-pill:hover{
+    border-color:var(--hairline-hover);
     color:var(--ink);
   }
-  .soft-pill input{
+  .choice-pill:active{
+    transform:scale(0.98);
+  }
+  .choice-pill input{
     display:none;
   }
-  .soft-pill.active{
+  .choice-pill.active{
     border-color:var(--gold);
     background:rgba(200,169,126,0.14);
     color:var(--gold);
   }
 
-  /* Portfolio Section + Aviso NDA + Grilla 2x2 */
+  /* Fila nivelada: Nivel de inglés (1.15fr) + Otros idiomas (1fr) */
+  .grid-english{
+    display:grid;
+    grid-template-columns:1.15fr 1fr;
+    gap:16px;
+    align-items:end;
+  }
+  @media (max-width:680px){
+    .grid-english{ grid-template-columns:1fr; }
+  }
+  .grid-english input[type="text"]{
+    height:44px;
+    padding:0 14px;
+  }
+  .seg-control{
+    height:44px;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:3px;
+    padding:3px;
+    background:#181818;
+    border:1px solid rgba(255,255,255,0.10);
+    border-radius:8px;
+  }
+  .seg-btn{
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    white-space:nowrap;
+    background:transparent;
+    border:1px solid transparent;
+    border-radius:6px;
+    padding:0 8px;
+    font-family:'Inter', sans-serif;
+    font-size:13px;
+    font-weight:500;
+    color:var(--ink-dim);
+    cursor:pointer;
+    user-select:none;
+    transition:all 0.18s ease;
+  }
+  .seg-btn:hover{
+    color:var(--ink);
+  }
+  .seg-btn:active{
+    transform:scale(0.98);
+  }
+  .seg-btn.active{
+    background:rgba(200,169,126,0.16);
+    border-color:#c8a97e;
+    color:var(--ink);
+  }
+  @media (max-width:440px){
+    .choice-pill{ font-size:12px; padding:0 8px; }
+    .seg-btn{ font-size:12px; padding:0 4px; }
+  }
+
+  .sub-field{
+    margin-top:6px;
+    display:none;
+  }
+  .sub-field.visible{
+    display:block;
+  }
+  .sub-field-inline{
+    margin-top:8px;
+  }
+
+  /* Portfolio Section + Nota editorial limpia (sin barra lateral gruesa) */
   .portfolio-box{
     border-top:1px solid var(--hairline-soft);
     border-bottom:1px solid var(--hairline-soft);
     padding:26px 0;
     gap:14px;
   }
-  .nda-notice{
-    background:#181818;
-    border:1px solid var(--hairline);
-    border-left:2px solid var(--gold);
-    border-radius:var(--radius-sm);
+  .nda-note{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    background:#141414;
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:10px;
     padding:13px 16px;
     font-size:13.5px;
     line-height:1.6;
-    color:var(--ink);
+    color:var(--ink-dim);
   }
-  .nda-notice strong{
+  .nda-note svg{
+    width:17px;
+    height:17px;
+    flex-shrink:0;
+    margin-top:2px;
     color:var(--gold);
+  }
+  .nda-note strong{
+    color:var(--ink);
     font-weight:600;
   }
+
   .portfolio-rows{
     display:flex;
     flex-direction:column;
@@ -353,13 +464,14 @@
     margin-top:4px;
   }
   .project-card{
-    background:rgba(24,24,24,0.65);
+    background:rgba(24,24,24,0.55);
     border:1px solid var(--hairline);
     border-radius:12px;
     padding:18px 20px 20px;
     display:flex;
     flex-direction:column;
     gap:14px;
+    overflow:visible;
   }
   .project-card-head{
     display:flex;
@@ -368,14 +480,14 @@
     gap:12px;
   }
   .project-badge{
-    font-size:12px;
+    font-size:12.5px;
     font-weight:600;
     color:var(--gold);
-    letter-spacing:0.02em;
+    letter-spacing:0.01em;
   }
   .remove-row{
     background:transparent;
-    border:1px solid rgba(255,255,255,0.10);
+    border:1px solid var(--hairline);
     color:var(--ink-dim);
     padding:5px 11px;
     border-radius:6px;
@@ -390,26 +502,134 @@
     color:#e08a7b;
     background:rgba(224,138,123,0.08);
   }
-  .project-grid{
+
+  /* Grilla asimétrica limpia: 1.35fr izquierda / 1fr derecha */
+  .project-grid-asym{
     display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:14px 16px;
+    grid-template-columns:1.35fr 1fr;
+    gap:16px;
+    align-items:start;
   }
-  @media (max-width:680px){
+  @media (max-width:740px){
     .project-card{ padding:16px 14px 18px; }
-    .project-grid{ grid-template-columns:1fr; }
+    .project-grid-asym{ grid-template-columns:1fr; }
+  }
+  .project-stack{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
   }
   .project-col{
     display:flex;
     flex-direction:column;
     gap:6px;
   }
-  .project-col span{
+  .project-col > span{
     font-family:'Inter', sans-serif;
     font-size:12.5px;
     font-weight:500;
     color:#d4d4d4;
   }
+
+  /* Controles compuestos (Tarifa + Divisa / Tiempo + Unidad) */
+  .compound-control{
+    position:relative;
+    display:flex;
+    align-items:stretch;
+    width:100%;
+    min-height:44px;
+    background:var(--bg-input);
+    border:1px solid rgba(255,255,255,0.10);
+    border-radius:var(--radius-sm);
+    transition:border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .compound-control:hover{
+    border-color:var(--hairline-hover);
+  }
+  .compound-control:focus-within{
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(200,169,126,0.12);
+  }
+  .compound-control.is-invalid{
+    border-color:#e08a7b;
+    box-shadow:0 0 0 3px rgba(224,138,123,0.12);
+  }
+  .compound-control input[type="number"]{
+    flex:1;
+    min-width:0;
+    background:transparent !important;
+    border:none !important;
+    box-shadow:none !important;
+    border-radius:0;
+    padding:10px 12px;
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:14px;
+  }
+  .compound-divider{
+    width:1px;
+    background:rgba(255,255,255,0.08);
+    margin:8px 0;
+    flex-shrink:0;
+  }
+
+  /* Selector compacto de divisa dentro del control compuesto */
+  .currency-select{
+    position:static;
+    width:auto;
+    flex-shrink:0;
+    display:flex;
+    align-items:stretch;
+  }
+  .currency-select .custom-select-trigger{
+    background:transparent;
+    border:none;
+    box-shadow:none !important;
+    border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+    padding:10px 12px;
+    gap:6px;
+    font-size:13px;
+    font-weight:600;
+    color:var(--gold);
+    width:auto;
+    min-width:74px;
+    justify-content:center;
+  }
+  .currency-select .custom-select-menu{
+    min-width:248px;
+    left:auto;
+    right:0;
+  }
+
+  /* Segmented toggle Días hábiles / Horas */
+  .unit-toggle{
+    display:flex;
+    align-items:center;
+    padding:4px;
+    gap:3px;
+    flex-shrink:0;
+  }
+  .unit-btn{
+    background:transparent;
+    border:none;
+    border-radius:6px;
+    padding:6px 9px;
+    font-family:'Inter', sans-serif;
+    font-size:12px;
+    font-weight:500;
+    color:var(--ink-mute);
+    white-space:nowrap;
+    cursor:pointer;
+    transition:background 0.15s ease, color 0.15s ease;
+  }
+  .unit-btn:hover{
+    color:var(--ink);
+  }
+  .unit-btn.active{
+    background:rgba(200,169,126,0.14);
+    color:var(--gold);
+  }
+
   .add-row-btn{
     margin-top:4px;
     display:inline-flex;
@@ -429,10 +649,6 @@
   .add-row-btn:hover{
     background:rgba(200,169,126,0.08);
     border-color:var(--gold);
-  }
-  .add-row-btn:disabled{
-    opacity:0.4;
-    cursor:not-allowed;
   }
 
   /* Custom Required NDA Checkbox */
@@ -598,7 +814,7 @@
             <input type="hidden" id="experience" name="experience_years" required value="">
             <div class="custom-select" id="experienceSelect">
               <button type="button" class="custom-select-trigger is-placeholder" id="experienceTrigger" aria-haspopup="listbox" aria-expanded="false">
-                <span id="experienceText">Selecciona un rango...</span>
+                <span class="custom-select-value" id="experienceText">Selecciona un rango...</span>
                 <svg class="custom-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </button>
               <ul class="custom-select-menu" id="experienceMenu" role="listbox" tabindex="-1">
@@ -613,19 +829,55 @@
 
         <div class="field">
           <label>Software principal *</label>
-          <div class="soft-grid" id="softwareGroup">
-            <label class="soft-pill"><input type="checkbox" name="software" value="DaVinci Resolve">DaVinci Resolve</label>
-            <label class="soft-pill"><input type="checkbox" name="software" value="Adobe Premiere Pro">Adobe Premiere Pro</label>
-            <label class="soft-pill"><input type="checkbox" name="software" value="Final Cut Pro">Final Cut Pro</label>
-            <label class="soft-pill"><input type="checkbox" name="software" value="After Effects">After Effects</label>
+          <div class="pill-grid-4" id="softwareGroup">
+            <label class="choice-pill"><input type="checkbox" name="software" value="DaVinci Resolve">DaVinci Resolve</label>
+            <label class="choice-pill"><input type="checkbox" name="software" value="Adobe Premiere Pro">Adobe Premiere Pro</label>
+            <label class="choice-pill"><input type="checkbox" name="software" value="Final Cut Pro">Final Cut Pro</label>
+            <label class="choice-pill"><input type="checkbox" name="software" value="After Effects">After Effects</label>
+          </div>
+        </div>
+
+        <div class="grid-english">
+          <div class="field">
+            <label>Nivel de inglés (audio y votos) *</label>
+            <input type="hidden" id="englishLevel" name="nivel_ingles" required value="">
+            <div class="seg-control" id="englishGroup" role="radiogroup" aria-label="Nivel de inglés">
+              <button type="button" class="seg-btn" data-english="Básico">Básico</button>
+              <button type="button" class="seg-btn" data-english="Intermedio">Intermedio</button>
+              <button type="button" class="seg-btn" data-english="Avanzado">Avanzado</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="otherLanguages">Otros idiomas (opcional)</label>
+            <input type="text" id="otherLanguages" name="otros_idiomas" placeholder="Ej: Portugués, Italiano">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Medios de pago aceptados *</label>
+          <div class="pill-grid-4" id="paymentGroup">
+            <label class="choice-pill"><input type="checkbox" name="medios_pago_item" value="ARQ">ARQ</label>
+            <label class="choice-pill"><input type="checkbox" name="medios_pago_item" value="Wise">Wise</label>
+            <label class="choice-pill"><input type="checkbox" name="medios_pago_item" value="Payoneer">Payoneer</label>
+            <label class="choice-pill"><input type="checkbox" name="medios_pago_item" value="Airtm">Airtm</label>
+            <label class="choice-pill"><input type="checkbox" name="medios_pago_item" value="Transf. Bancaria">Transf. Bancaria</label>
+            <label class="choice-pill"><input type="checkbox" name="medios_pago_item" value="Mercado Pago">Mercado Pago</label>
+            <label class="choice-pill"><input type="checkbox" name="medios_pago_item" value="USDT / Crypto">USDT / Crypto</label>
+            <label class="choice-pill"><input type="checkbox" id="paymentOtherCb" name="medios_pago_item" value="Otro">Otro</label>
+          </div>
+          <div class="sub-field" id="paymentOtherWrap">
+            <input type="text" id="paymentOtherInput" placeholder="Especificar otro medio de pago">
           </div>
         </div>
 
         <div class="field portfolio-box">
           <label>Portafolio y valoración de tarifa *</label>
-          <p class="field-hint">Comparte entre 2 y 5 enlaces a tus mejores trabajos (Vimeo, Frame.io, YouTube o Drive) e indica al lado qué tarifa en USD consideras justa por el trabajo que implicó editar cada pieza específica.</p>
-          <div class="nda-notice">
-            <strong>Importante:</strong> comparte únicamente piezas de tu autoría que no estén restringidas por acuerdos de confidencialidad (NDA) con otras productoras.
+          <p class="field-hint">Comparte entre 2 y 5 enlaces a tus mejores trabajos (Vimeo, Frame.io, YouTube o Drive) e indica qué tarifa consideras justa por el trabajo que implicó editar cada pieza.</p>
+          <div class="nda-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <span><strong>Importante:</strong> comparte únicamente piezas de tu autoría que no estén restringidas por acuerdos de confidencialidad (NDA) con otras productoras.</span>
           </div>
           <div class="portfolio-rows" id="portfolioRows"></div>
           <div>
@@ -673,10 +925,38 @@
       const MIN_ROWS = 2;
       const MAX_ROWS = 5;
 
+      const PIECE_TYPES = [
+        "Teaser / Reel (60–90s)",
+        "Highlight (3–6 min)",
+        "Película completa",
+        "Slideshow",
+        "Otro"
+      ];
+
+      const CURRENCIES = [
+        { code: "USD", label: "USD — Dólar estadounidense" },
+        { code: "ARS", label: "ARS — Peso argentino" },
+        { code: "MXN", label: "MXN — Peso mexicano" },
+        { code: "COP", label: "COP — Peso colombiano" },
+        { code: "EUR", label: "EUR — Euro" },
+        { code: "CLP", label: "CLP — Peso chileno" },
+        { code: "PEN", label: "PEN — Sol peruano" },
+        { code: "BRL", label: "BRL — Real brasileño" },
+        { code: "GBP", label: "GBP — Libra esterlina" },
+        { code: "RUB", label: "RUB — Rublo ruso" },
+        { code: "Otra", label: "Otra" }
+      ];
+
       const form = document.getElementById('talentForm');
       const rowsContainer = document.getElementById('portfolioRows');
       const addBtn = document.getElementById('addProjectBtn');
-      const softwarePills = document.querySelectorAll('#softwareGroup .soft-pill');
+      const softwarePills = document.querySelectorAll('#softwareGroup .choice-pill');
+      const englishInput = document.getElementById('englishLevel');
+      const englishButtons = document.querySelectorAll('#englishGroup .seg-btn');
+      const paymentPills = document.querySelectorAll('#paymentGroup .choice-pill');
+      const paymentOtherCb = document.getElementById('paymentOtherCb');
+      const paymentOtherWrap = document.getElementById('paymentOtherWrap');
+      const paymentOtherInput = document.getElementById('paymentOtherInput');
       const ndaCheckbox = document.getElementById('ndaDeclaration');
       const ndaCheckWrap = document.getElementById('ndaCheckWrap');
       const submitBtn = document.getElementById('talentSubmitBtn');
@@ -684,86 +964,143 @@
       const errorBox = document.getElementById('talentError');
       const successView = document.getElementById('talentSuccess');
 
-      // Custom dropdown para Años de experiencia
+      // Utilidad global para cerrar cualquier dropdown custom abierto excepto el actual
+      function closeAllDropdowns(exceptBox){
+        document.querySelectorAll('.custom-select.open').forEach(box => {
+          if(box !== exceptBox){
+            box.classList.remove('open');
+            const trg = box.querySelector('.custom-select-trigger');
+            if(trg){ trg.setAttribute('aria-expanded', 'false'); }
+          }
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if(!e.target.closest('.custom-select')){
+          closeAllDropdowns(null);
+        }
+      });
+
+      function wireCustomSelect(selectBox, onSelect){
+        const trigger = selectBox.querySelector('.custom-select-trigger');
+        const valueSpan = selectBox.querySelector('.custom-select-value');
+        const menu = selectBox.querySelector('.custom-select-menu');
+        const options = Array.from(menu.querySelectorAll('.custom-select-option'));
+
+        function closeMenu(){
+          selectBox.classList.remove('open');
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+
+        function choose(opt){
+          const val = opt.getAttribute('data-value');
+          const display = opt.getAttribute('data-display') || val;
+          valueSpan.textContent = display;
+          trigger.classList.remove('is-placeholder', 'is-invalid');
+          errorBox.classList.remove('visible');
+
+          options.forEach(o => {
+            const sel = o === opt;
+            o.classList.toggle('selected', sel);
+            o.setAttribute('aria-selected', sel ? 'true' : 'false');
+          });
+
+          closeMenu();
+          if(typeof onSelect === 'function'){ onSelect(val); }
+          trigger.focus();
+        }
+
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = !selectBox.classList.contains('open');
+          closeAllDropdowns(willOpen ? selectBox : null);
+          selectBox.classList.toggle('open', willOpen);
+          trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          if(willOpen){
+            const target = menu.querySelector('.selected') || options[0];
+            if(target){ target.focus(); }
+          }
+        });
+
+        trigger.addEventListener('keydown', (e) => {
+          if(e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' '){
+            e.preventDefault();
+            closeAllDropdowns(selectBox);
+            selectBox.classList.add('open');
+            trigger.setAttribute('aria-expanded', 'true');
+            const target = menu.querySelector('.selected') || options[0];
+            if(target){ target.focus(); }
+          } else if(e.key === 'Escape'){
+            closeMenu();
+          }
+        });
+
+        options.forEach((opt, idx) => {
+          opt.addEventListener('click', (e) => {
+            e.stopPropagation();
+            choose(opt);
+          });
+          opt.addEventListener('keydown', (e) => {
+            if(e.key === 'ArrowDown'){
+              e.preventDefault();
+              options[Math.min(idx + 1, options.length - 1)].focus();
+            } else if(e.key === 'ArrowUp'){
+              e.preventDefault();
+              options[Math.max(idx - 1, 0)].focus();
+            } else if(e.key === 'Enter' || e.key === ' '){
+              e.preventDefault();
+              choose(opt);
+            } else if(e.key === 'Escape'){
+              e.preventDefault();
+              closeMenu();
+              trigger.focus();
+            }
+          });
+        });
+      }
+
+      // 1. Dropdown Años de experiencia
       const expInput = document.getElementById('experience');
       const expSelectBox = document.getElementById('experienceSelect');
       const expTrigger = document.getElementById('experienceTrigger');
-      const expText = document.getElementById('experienceText');
-      const expMenu = document.getElementById('experienceMenu');
-      const expOptions = Array.from(expMenu.querySelectorAll('.custom-select-option'));
-
-      function closeExpMenu(){
-        expSelectBox.classList.remove('open');
-        expTrigger.setAttribute('aria-expanded', 'false');
-      }
-
-      function chooseExpOption(opt){
-        const val = opt.getAttribute('data-value');
+      wireCustomSelect(expSelectBox, (val) => {
         expInput.value = val;
-        expText.textContent = val;
-        expTrigger.classList.remove('is-placeholder', 'is-invalid');
-        errorBox.classList.remove('visible');
-        expOptions.forEach(o => {
-          const sel = o === opt;
-          o.classList.toggle('selected', sel);
-          o.setAttribute('aria-selected', sel ? 'true' : 'false');
-        });
-        closeExpMenu();
-        expTrigger.focus();
-      }
-
-      expTrigger.addEventListener('click', () => {
-        const isOpen = expSelectBox.classList.toggle('open');
-        expTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        if(isOpen){
-          const target = expMenu.querySelector('.selected') || expOptions[0];
-          if(target){ target.focus(); }
-        }
       });
 
-      expTrigger.addEventListener('keydown', (e) => {
-        if(e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' '){
-          e.preventDefault();
-          expSelectBox.classList.add('open');
-          expTrigger.setAttribute('aria-expanded', 'true');
-          const target = expMenu.querySelector('.selected') || expOptions[0];
-          if(target){ target.focus(); }
-        } else if(e.key === 'Escape'){
-          closeExpMenu();
-        }
-      });
-
-      expOptions.forEach((opt, idx) => {
-        opt.addEventListener('click', () => chooseExpOption(opt));
-        opt.addEventListener('keydown', (e) => {
-          if(e.key === 'ArrowDown'){
-            e.preventDefault();
-            expOptions[Math.min(idx + 1, expOptions.length - 1)].focus();
-          } else if(e.key === 'ArrowUp'){
-            e.preventDefault();
-            expOptions[Math.max(idx - 1, 0)].focus();
-          } else if(e.key === 'Enter' || e.key === ' '){
-            e.preventDefault();
-            chooseExpOption(opt);
-          } else if(e.key === 'Escape'){
-            e.preventDefault();
-            closeExpMenu();
-            expTrigger.focus();
-          }
-        });
-      });
-
-      document.addEventListener('click', (e) => {
-        if(!expSelectBox.contains(e.target)){ closeExpMenu(); }
-      });
-
+      // 2. Pills Software principal
       softwarePills.forEach(pill => {
         const cb = pill.querySelector('input[type="checkbox"]');
         cb.addEventListener('change', () => {
           pill.classList.toggle('active', cb.checked);
+          errorBox.classList.remove('visible');
         });
       });
 
+      // 3. Pills Nivel de inglés (selección única)
+      englishButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          englishButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          englishInput.value = btn.getAttribute('data-english');
+          errorBox.classList.remove('visible');
+        });
+      });
+
+      // 4. Pills Medios de pago (selección múltiple + Otro)
+      paymentPills.forEach(pill => {
+        const cb = pill.querySelector('input[type="checkbox"]');
+        cb.addEventListener('change', () => {
+          pill.classList.toggle('active', cb.checked);
+          if(cb === paymentOtherCb){
+            paymentOtherWrap.classList.toggle('visible', cb.checked);
+            if(cb.checked){ paymentOtherInput.focus(); }
+            else { paymentOtherInput.value = ''; }
+          }
+          errorBox.classList.remove('visible');
+        });
+      });
+
+      // 5. NDA checkbox
       ndaCheckbox.addEventListener('change', () => {
         if(ndaCheckbox.checked){
           ndaCheckWrap.classList.remove('is-invalid');
@@ -771,9 +1108,10 @@
         }
       });
 
+      // 6. Tarjetas dinámicas de Portafolio (2 obligatorias, máximo 5)
       function updateRowControls(){
         const cards = rowsContainer.querySelectorAll('.project-card');
-        addBtn.disabled = cards.length >= MAX_ROWS;
+        addBtn.style.display = cards.length >= MAX_ROWS ? 'none' : 'inline-flex';
         cards.forEach((card, idx) => {
           const badge = card.querySelector('.project-badge');
           if(badge){ badge.textContent = `Proyecto 0${idx + 1}`; }
@@ -787,31 +1125,123 @@
       function createProjectCard(){
         const card = document.createElement('div');
         card.className = 'project-card';
+
+        const pieceOptionsHtml = PIECE_TYPES.map(t =>
+          `<li class="custom-select-option" role="option" data-value="${t}" tabindex="-1">${t}</li>`
+        ).join('');
+
+        const currencyOptionsHtml = CURRENCIES.map((c, i) =>
+          `<li class="custom-select-option${i === 0 ? ' selected' : ''}" role="option" aria-selected="${i === 0 ? 'true' : 'false'}" data-value="${c.code}" data-display="${c.code}" tabindex="-1">${c.label}</li>`
+        ).join('');
+
         card.innerHTML = `
           <div class="project-card-head">
             <span class="project-badge">Proyecto</span>
             <button type="button" class="remove-row" aria-label="Eliminar proyecto">Eliminar</button>
           </div>
-          <div class="project-grid">
-            <div class="project-col">
-              <span>Tipo de pieza *</span>
-              <input type="text" class="proj-type" required placeholder="Ej: Teaser 60s, Highlight 5 min, Película">
+          <div class="project-grid-asym">
+            <div class="project-stack">
+              <div class="project-col">
+                <span>Tipo de pieza *</span>
+                <input type="hidden" class="proj-type-val" value="">
+                <div class="custom-select proj-type-select">
+                  <button type="button" class="custom-select-trigger is-placeholder" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="custom-select-value">Selecciona tipo de pieza...</span>
+                    <svg class="custom-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </button>
+                  <ul class="custom-select-menu" role="listbox" tabindex="-1">${pieceOptionsHtml}</ul>
+                </div>
+                <div class="sub-field sub-field-inline proj-type-other-wrap">
+                  <input type="text" class="proj-type-other" placeholder="Especifica el tipo de pieza *">
+                </div>
+              </div>
+
+              <div class="project-col">
+                <span>URL del proyecto *</span>
+                <input type="url" class="proj-url" required placeholder="https://vimeo.com/... o Frame.io / Drive">
+              </div>
             </div>
-            <div class="project-col">
-              <span>URL del proyecto *</span>
-              <input type="url" class="proj-url" required placeholder="https://vimeo.com/... o Frame.io / Drive">
-            </div>
-            <div class="project-col">
-              <span>Tarifa estimada (USD) *</span>
-              <input type="text" class="proj-rate" required placeholder="Ej: $250 USD">
-            </div>
-            <div class="project-col">
-              <span>Tiempo real de entrega y producción *</span>
-              <input type="text" class="proj-time" name="tiempo_entrega[]" required placeholder="Ej: 4 días hábiles (aprox. 12 h de edición)">
+
+            <div class="project-stack">
+              <div class="project-col">
+                <span>Tarifa estimada *</span>
+                <div class="compound-control proj-rate-control">
+                  <input type="number" min="1" step="any" class="proj-rate-num" required placeholder="Ej: 250">
+                  <span class="compound-divider" aria-hidden="true"></span>
+                  <input type="hidden" class="proj-currency-val" value="USD">
+                  <div class="custom-select currency-select proj-currency-select">
+                    <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Divisa">
+                      <span class="custom-select-value">USD</span>
+                      <svg class="custom-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <ul class="custom-select-menu" role="listbox" tabindex="-1">${currencyOptionsHtml}</ul>
+                  </div>
+                </div>
+                <div class="sub-field sub-field-inline proj-currency-other-wrap">
+                  <input type="text" class="proj-currency-other" placeholder="Indica la divisa (ej. UYU) *">
+                </div>
+              </div>
+
+              <div class="project-col">
+                <span>Tiempo real de entrega y producción *</span>
+                <div class="compound-control proj-time-control">
+                  <input type="number" min="1" step="any" class="proj-time-num" required placeholder="Ej: 4">
+                  <span class="compound-divider" aria-hidden="true"></span>
+                  <input type="hidden" class="proj-time-unit" value="Días hábiles">
+                  <div class="unit-toggle" role="group" aria-label="Unidad de tiempo">
+                    <button type="button" class="unit-btn active" data-unit="Días hábiles">Días hábiles</button>
+                    <button type="button" class="unit-btn" data-unit="Horas">Horas</button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         `;
 
+        // Wire dropdown Tipo de pieza
+        const typeValInput = card.querySelector('.proj-type-val');
+        const typeOtherWrap = card.querySelector('.proj-type-other-wrap');
+        const typeOtherInput = card.querySelector('.proj-type-other');
+        wireCustomSelect(card.querySelector('.proj-type-select'), (val) => {
+          typeValInput.value = val;
+          const isOther = val === 'Otro';
+          typeOtherWrap.classList.toggle('visible', isOther);
+          typeOtherInput.required = isOther;
+          if(isOther){ typeOtherInput.focus(); }
+          else { typeOtherInput.value = ''; }
+        });
+
+        // Wire dropdown Divisa
+        const currValInput = card.querySelector('.proj-currency-val');
+        const currOtherWrap = card.querySelector('.proj-currency-other-wrap');
+        const currOtherInput = card.querySelector('.proj-currency-other');
+        wireCustomSelect(card.querySelector('.proj-currency-select'), (val) => {
+          currValInput.value = val;
+          const isOther = val === 'Otra';
+          currOtherWrap.classList.toggle('visible', isOther);
+          currOtherInput.required = isOther;
+          if(isOther){ currOtherInput.focus(); }
+          else { currOtherInput.value = ''; }
+        });
+
+        // Wire toggle Días hábiles / Horas
+        const unitInput = card.querySelector('.proj-time-unit');
+        const unitButtons = card.querySelectorAll('.unit-btn');
+        unitButtons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            unitButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            unitInput.value = btn.getAttribute('data-unit');
+          });
+        });
+
+        // Limpiar borde rojo al escribir en controles compuestos
+        const rateControl = card.querySelector('.proj-rate-control');
+        const timeControl = card.querySelector('.proj-time-control');
+        card.querySelector('.proj-rate-num').addEventListener('input', () => rateControl.classList.remove('is-invalid'));
+        card.querySelector('.proj-time-num').addEventListener('input', () => timeControl.classList.remove('is-invalid'));
+
+        // Eliminar tarjeta adicional
         card.querySelector('.remove-row').addEventListener('click', () => {
           if(rowsContainer.querySelectorAll('.project-card').length > MIN_ROWS){
             card.remove();
@@ -862,39 +1292,77 @@
 
         const selectedSoftware = Array.from(document.querySelectorAll('#softwareGroup input[type="checkbox"]:checked'))
           .map(cb => cb.value);
-
         if(selectedSoftware.length === 0){
           return showError('Selecciona al menos un software principal.');
         }
 
+        if(!englishInput.value){
+          return showError('Selecciona tu nivel de inglés.');
+        }
+
+        const selectedPayments = Array.from(document.querySelectorAll('#paymentGroup input[type="checkbox"]:checked'))
+          .map(cb => cb.value);
+        if(selectedPayments.length === 0){
+          return showError('Selecciona al menos un medio de pago aceptado.');
+        }
+        if(paymentOtherCb.checked && !paymentOtherInput.value.trim()){
+          return showError('Especifica el otro medio de pago.', paymentOtherInput);
+        }
+
+        const normalizedPayments = selectedPayments.map(p =>
+          p === 'Otro' ? `Otro (${paymentOtherInput.value.trim()})` : p
+        );
+
         const projectCards = Array.from(rowsContainer.querySelectorAll('.project-card'));
         const projects = [];
+
         for(let i = 0; i < projectCards.length; i++){
           const c = projectCards[i];
-          const typeEl = c.querySelector('.proj-type');
+          const typeVal = c.querySelector('.proj-type-val').value;
+          const typeTrigger = c.querySelector('.proj-type-select .custom-select-trigger');
+          const typeOtherEl = c.querySelector('.proj-type-other');
           const urlEl = c.querySelector('.proj-url');
-          const rateEl = c.querySelector('.proj-rate');
-          const timeEl = c.querySelector('.proj-time');
+          const rateControl = c.querySelector('.proj-rate-control');
+          const rateNumEl = c.querySelector('.proj-rate-num');
+          const currVal = c.querySelector('.proj-currency-val').value;
+          const currOtherEl = c.querySelector('.proj-currency-other');
+          const timeControl = c.querySelector('.proj-time-control');
+          const timeNumEl = c.querySelector('.proj-time-num');
+          const timeUnitVal = c.querySelector('.proj-time-unit').value;
 
-          if(!typeEl.value.trim()){
-            return showError(`Completa el tipo de pieza en el Proyecto 0${i + 1}.`, typeEl);
+          if(!typeVal){
+            typeTrigger.classList.add('is-invalid');
+            return showError(`Selecciona el tipo de pieza en el Proyecto 0${i + 1}.`, typeTrigger);
+          }
+          if(typeVal === 'Otro' && !typeOtherEl.value.trim()){
+            return showError(`Especifica el tipo de pieza en el Proyecto 0${i + 1}.`, typeOtherEl);
           }
           if(!urlEl.value.trim() || !urlEl.checkValidity()){
             return showError(`Ingresa una URL válida en el Proyecto 0${i + 1}.`, urlEl);
           }
-          if(!rateEl.value.trim()){
-            return showError(`Indica tu tarifa estimada en USD en el Proyecto 0${i + 1}.`, rateEl);
+          const rateVal = Number(rateNumEl.value);
+          if(!rateNumEl.value.trim() || Number.isNaN(rateVal) || rateVal <= 0){
+            rateControl.classList.add('is-invalid');
+            return showError(`Indica una tarifa numérica válida en el Proyecto 0${i + 1}.`, rateNumEl);
           }
-          if(!timeEl.value.trim()){
-            return showError(`Indica el tiempo real de entrega y producción en el Proyecto 0${i + 1}.`, timeEl);
+          if(currVal === 'Otra' && !currOtherEl.value.trim()){
+            return showError(`Indica la divisa en el Proyecto 0${i + 1}.`, currOtherEl);
           }
+          const timeVal = Number(timeNumEl.value);
+          if(!timeNumEl.value.trim() || Number.isNaN(timeVal) || timeVal <= 0){
+            timeControl.classList.add('is-invalid');
+            return showError(`Indica el tiempo real de entrega y producción en el Proyecto 0${i + 1}.`, timeNumEl);
+          }
+
+          const finalType = typeVal === 'Otro' ? typeOtherEl.value.trim() : typeVal;
+          const finalCurr = currVal === 'Otra' ? currOtherEl.value.trim().toUpperCase() : currVal;
 
           projects.push({
             pieza: i + 1,
-            tipo: typeEl.value.trim(),
+            tipo: finalType,
             url: urlEl.value.trim(),
-            tarifa_usd: rateEl.value.trim(),
-            tiempo_entrega: timeEl.value.trim()
+            tarifa: `${rateNumEl.value.trim()} ${finalCurr}`,
+            tiempo: `${timeNumEl.value.trim()} ${timeUnitVal}`
           });
         }
 
@@ -912,13 +1380,19 @@
           "Contacto directo": contactDetailEl.value.trim(),
           "Software principal": selectedSoftware.join(', '),
           "Experiencia en bodas/eventos": expInput.value,
-          "tiempo_entrega[]": projects.map(p => p.tiempo_entrega),
+          nivel_ingles: englishInput.value,
+          otros_idiomas: document.getElementById('otherLanguages').value.trim(),
+          medios_pago: normalizedPayments.join(', '),
+          "tipo_pieza[]": projects.map(p => p.tipo),
+          "url_proyecto[]": projects.map(p => p.url),
+          "tarifa_estimada[]": projects.map(p => p.tarifa),
+          "tiempo_produccion[]": projects.map(p => p.tiempo),
           declaracion_nda: "Confirmado — autoría propia y libre de NDA",
           "Disponibilidad y notas": document.getElementById('availability').value.trim()
         };
 
         projects.forEach(p => {
-          payload[`Proyecto 0${p.pieza}`] = `[${p.tipo}] ${p.url} — Tarifa: ${p.tarifa_usd} — Tiempo real: ${p.tiempo_entrega}`;
+          payload[`Proyecto 0${p.pieza}`] = `[${p.tipo}] ${p.url} — Tarifa: ${p.tarifa} — Tiempo real: ${p.tiempo}`;
         });
 
         submitBtn.disabled = true;
